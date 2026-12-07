@@ -1,112 +1,235 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elegible: preventa para la prueba escrita de la Procuraduría</title>
-<meta name="description" content="Simulacros cronometrados, tutor con IA que explica por qué fallaste cada pregunta y plan de estudio. Preventa de 30 cupos para el concurso de la Procuraduría 2026.">
-<meta name="color-scheme" content="light">
-<meta property="og:title" content="Elegible: preventa para la prueba escrita de la Procuraduría">
-<meta property="og:description" content="Tutor con IA que te explica por qué fallaste cada pregunta. Preventa de 30 cupos.">
-<meta property="og:type" content="website">
+<title>Diagnóstico Procuraduría · Elegible</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJx9kK1Ow1AYhp8DS/gJBMEEAnHExAxkIAhiaogGRwok61DtWVeztc1pCTcADoHFkRnuYLsF3EhIECguYSEBTU4bcmbKq568ecT7fSBeAGotGMW5dp2O7Ho9ufKJQFDEV1lKdQT8vJfu294/XlXW+mGmgDnQ0F2vB6IO1KOSm4aDktuGb/I0B3FmWF+4JyD6QDNa4GCBVaqNfw+0R8NrZXezEcaX58AqsEuGi0PH3F8qyRiOv2H5wXbBI0zvYOfDdo0n2LqFycx29iepr/2iqgFLgwF8PcOmB9uvsH7194iKbbLY5pCQEDEkRHJKjGIfySEtDjj6BabWPz+CHaivAAAJmElEQVR4Xu1aa4xcVR3//8859965d2b21Ra6BUsDfWlDIUJaRagiUYkxlZgQiX4CwyMxERMTosIXiQZDeBiVD1qJQaOkENrUD2IaI21oLSg14oOmaG279ME+ut3Zncede885f3POnd2dmb07292ZsTbpL7vpbnP33PP7vx+D5akxuJTBLuXLG1zyBESqBgiom5pBAPvdCaQT4MjIviPhkbysIz/PCEYTdYRDMwHzAqJIq87JKAUMgLHOWG8DAa11kM3t/fMfv/2LHXk/q0nXXt4R4VslImIYR9etXLXj4Uc4oG5bTg0EjNkgFiuVo6dP9WVzSk8T6BwYYiWuEpBUSggHqF1nS/EBzpjver7rGQI1P2j1GgREhoj1nmIdh0iTQQN9NA9zZPZwBKPktnwhhQABaNJKK6W1CUfUyl4RUZEuFstak7kPGNcke3tmBeE5jtY0E9bMZYkiKZXSaB5r8/5pBDSR1pozxhkTjANCOaqal80BIsZSupxv33rLulUfyPmBK4QnHAAaLxaPDJ04fOzo0Mhwzg84Y4ZFDSiVYVDTWXto0ABjLKpUbvnQ5t9/7xnfyyDiQE/f7gOvPfrLn/Vl88qEplkggtIqm/Gef/ibt27+sLFmc6PZW4JSI4XzL7/+h6d3vRhJ6QqRcEBEqVWsZKpQFosGAgggSS/L5Qb7+ol0rLQb9BiL0sYomsAZmyiVHrxz+603bC1MjHBkDc/YgNDr+1+9657r11x33w+eqEpp9GlpKqWtBtqy/gTNwdhwUKpUrZSjKIyqpKNCqQhI1loboDVlhLht02YdlznjBqzuy/zKlNKFiXPbbtzynS/fF1ZDZlWEgErpWKnEBdpESjaxcYIxtN8I5Wo49z0IoLTO+cHgwABoPZ8sEdEVTmly4u7bbr9p7YZSGDJ7qNRKKtmosiWidTo0IqrGsQ0vjepG1ESe62RcT2vd2hSItOv5d9xwsz3KPKtJR9Ic2z4Wzuc1352jbAKyWjJV0wJABK03XbPGEdxYrY1IsZQ2Dyz8162RXszVw2aitBh6wRHcSFqrFb19jLEwjhAwjKIwji74gFZYmMASkGSSmmMQEaLWlPOD1cuWazLhq2Qdul3hW3SeABH5rsu8jC0TTNwnGYdh9ZrlV/z28acSUyQg3/WqkfHpJQioHh0moLXOZPzX3j78u8NvBpkMAJar4Zb1G7/wsY9Xq1GPH8y8O6VMWhI6TICAuOv+c+j407t3LuvpI6Lx4uQDn/nc3Z/4tA6rUs3m8o5ksW6YkAk4A/ne5b19fbkeW9Jh1veTaNOpS3fRhCwoYypQrYy8Td2vu9BXzKBdE7IF/2zRb37S5HteUjUsyaoXh3YImEzgCsd1HGMc1j6U1ihEPsiaBGcbyMVdZ/FYIgEi4siKYXjvs084gtclO2LIpioVz/E0aY4m9XYVSyRg47uR91v/PtpkKabEYCzjuIk/dPX2HYhCeT+Y7ktMoKl5g+2Gu331BG1owIp3qlxWpJN5ieDMdVzBmPpf3b4tAgQkGN+64YN5P3C4CKNweLIwNHy2UC7l/aB5GNE1LFEDZhihVDbIPf/1b63o7wepNOhyFJ0aG3vuNy+/dGBfNhPMzsW6iSUSSICgq3G1GlYiKTkyjrh+cNWPvvZIVcpdh17vDbLdvHkN7RaDSf/J7WQLAEqVio7ihz77ed+OgzpS8bdGuwSawIWI4+jalavWXLlSaeUILkxz3+G31KMtE5qLWrOf8V3HHZ4Y783mxyYLpUrFdmU11Pt3+6m6wwQSENE92z5589qNvueVwsqW9RtlHCV3RUSH85kcIbVqM9d1noCZNyp1/53bgQuT3BhSHFdsD4mIVRmPlEo1dSAOZPOMtVUvdZ5AstEplsvTg15gZhCBZo4UBAff+fv9P3wy5wexklkv88pj371qYHk0PW5ZArpCAMB07mkuwiYqpfOlIoFRBZrHMCVrzyxWatG61QCkXQKLUb8xp+HxcwxBCC61coXDGW8s+AwdJgJATmS2EwiMZEgQ4zwBsy0CdqG2GLVrOnLqJCEmPRCzE/w6DRCgQGT63Fs0/jZF48gzkF/LVnyEub1ahogpWl2YwLyFmZk2zixmFgABOFxMTBb+dPSI73q2aCXBuW0YajJAFKRK8uhPaPQQkkqmlwB79dAetuEhNnAjyDLM4bBgiqGqTAb5zaI2uja4oBGzlNLL5va8cfBfZ05nXDdpQrlRAJtJCwRaHvkxDe9HEYDTAyKHTh6dHqiOqH88CZPvAvcAmtd2rQiYW0t5fmoydQBKQA7jgonWW3EiiKTsyeVOnnnvqd0vBl7Glhh2AGMZJJMuFIEe3k9jb6DXb/yalHFl86VA+ChL8j+/tkJsdrp5CZhFtN1YHh8+6wgxtzwmIsEFIMRKqdpOTdnNWv2X5hx7+/rfGx35yrPfHy1MeI5TO4pAmPsnukXSsR45hGhSR7NEtOEAhaNQPAHMa7KFeX2Ac5YJ+l/Z/+qxs2dyQdA0GklKht5cbtnA8lYTZq3GChM7D+x7ZtfOs+Pncn4ws6cyGmBMoDEh452yBOEIIE8/DRmoCoUjLL/OEKwrTFI29cx4jx6fKh148+Djv/q55xiTbXJSAiO/yXL5uT0vqWRQ3vwEFSuVEyPDfzn27vH3z/heJuv79Vs2IhNMkTFKVm9mQ9XCnm2/aj8A0YTmTb0fBPv+evjRF35aiaLT4+cyritqQ4cGEJHrOEOj7z/2wo65u7pk1QpJd++6fbl8Mq+uO8JsBhzGrbCAQKHIoj9IpSFAL0UJpFHkWDAIFDcJq3lTzxgfn5r828njK3r78oHpDOdrDhMfWNbTa1TaRM/+jnbJrIlSNv42dAnTApkhe/I4u3KbHD1kQjMwqo82TEA0gVfcBMFqUJWmvV6KDzic54PAcxyl7PK6ZbJNjCvFwmr/aTqduSckKcx1HZaYDTJSIa74KA5+ik6/Cm4PoJg9NZqkzEpx7ZdsaGo+LYVAVcrRwoRUJphM18f230596gaAc14oFSvVaHqAZ1WildjwoHJ69Jm9GE/VFs8ooP96se4BCK4CWZnrJ417YgQZR2tXXf2Nu77oe+7sbKfTBJj9zMrGq1crJaf93wQ2IMbX3ctX3q4L71A4hiKD+bXYt8lEp7TbG6k2feiPgFzuiEzGCmChCqEtIChZroTNAYw0cA+ZGezZQKBAhTYBp8eoZgJJP2VmtN29fdLqmCVnmhCoIRC1Cq9pPmBnbF0fyraEDUUXhgWLuf93XCZwsXFZAxcblzVwsXHJa+C/vy7T0MWCzuMAAAAASUVORK5CYII=">
 <style>
-html{scroll-behavior:smooth}
-body{margin:0;background:#F6F3EC}
-a{color:#1F5C4A}a:hover{color:#143F32}
-a:focus-visible{outline:3px solid #F2B84B;outline-offset:3px}
+/* VOICE: calma de examen, directo, sin promesas infladas
+   IDEA: la hoja de respuestas de un examen oficial, con burbujas que se llenan
+   PICTURE: la hoja de 40 burbujas que se rellena mientras respondes
+   COLOUR and TYPE: marca Elegible: crema, verde profundo, punto amarillo; Young Serif + Archivo
+   LAYOUT: una columna tranquila; la hoja manda en cada pantalla */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#0f1f1a);--ink:light-dark(#17322a,#eef1ea);--soft:light-dark(#5d6b65,#a7b6af);--line:light-dark(#e2ddd1,#28443a);--pen:light-dark(#1d5e4a,#6fcaa6);--penbg:light-dark(#e6efe9,#173a2f);--dot:#f2b84b;--ok:light-dark(#1d5e4a,#6fcaa6);--bad:light-dark(#b42318,#ff8a80);--card:light-dark(#fffdf8,#142a23);--onpen:light-dark(#ffffff,#0f1f1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--pen);line-height:1.08;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(32px,6vw,46px)}h2{font-size:clamp(24px,4vw,32px)}
+.brand{display:inline-block;margin:0 0 20px;border-radius:10px;background:#f6f3ec;padding:6px 10px}.brand img{display:block;height:44px;width:auto}
+.dot{color:var(--dot)}
+.muted{color:var(--soft)}.small{font-size:14px}
+button,select,input{font:inherit;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--pen);color:var(--onpen);font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,.opt:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div style="background:#F6F3EC;color:#1B1A17;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;width:100%">
 
-<header style="max-width:1120px;margin:0 auto;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-<span style="font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(34px,5vw,48px);line-height:1;letter-spacing:-.02em;color:#1F5C4A">Elegible</span>
-<a href="https://checkout.nequi.wompi.co/l/rRLeQI" target="_blank" rel="noopener" style="background:#1F5C4A;color:#FFFFFF;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:8px;min-height:20px">Reservar mi cupo</a>
-</header>
+<style>
+.sheet{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);margin:20px 0}
+.sheet i{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--soft);display:block;transition:background .25s,border-color .25s}
+.sheet i.on{background:var(--pen);border-color:var(--pen)}
+.sheet i.now{border-color:var(--dot);background:var(--dot);box-shadow:0 0 0 3px color-mix(in srgb,var(--dot) 35%,transparent)}
+.sheet i.ok{background:var(--ok);border-color:var(--ok)}.sheet i.no{background:transparent;border-color:var(--bad);border-width:2px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:4px 0 20px;padding:0;list-style:none}
+.facts b{font-size:22px;display:block;line-height:1.1}
+form{display:grid;gap:14px;max-width:420px}
+label{font-weight:600;display:grid;gap:6px}
+input,select{min-height:48px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+</style>
+<main class="wrap">
+<section id="start">
+  <div class="brand"><img alt="Elegible" width="154" height="44" src="data:image/webp;base64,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"></div>
+  <p class="muted small" style="margin:0 0 8px">Diagnóstico gratis · Concurso Procuraduría 2026</p>
+  <h1>¿Pasarías hoy el 65 de la prueba eliminatoria<span class="dot">?</span></h1>
+  <p>Diagnóstico gratis de 40 preguntas en unos 25 minutos. Te muestra tu puntaje por área y te lo enviamos por WhatsApp con un plan de estudio.</p>
+  <div class="sheet" id="sheet0" aria-hidden="true"></div>
+  <ul class="facts">
+    <li><b>3.051</b><span class="small muted">vacantes ofertadas</span></li>
+    <li><b>65/100</b><span class="small muted">mínimo para seguir</span></li>
+    <li><b>4 áreas</b><span class="small muted">que mide este diagnóstico</span></li>
+  </ul>
+  <form id="f">
+    <label>Tu nombre<input id="nombre" autocomplete="given-name" required maxlength="40"></label>
+    <label>Nivel del empleo al que te inscribiste
+      <select id="nivel" required>
+        <option value="">Elige uno</option>
+        <option>Asesor</option><option>Profesional</option><option>Técnico</option><option>Asistencial / operativo</option><option>Aún no sé</option>
+      </select>
+    </label>
+    <button class="btn" type="submit">Empezar diagnóstico</button>
+  </form>
+</section>
+</main>
 
-<section style="max-width:1120px;margin:0 auto;padding:48px 24px 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px;align-items:center">
-<div style="display:flex;flex-direction:column;gap:24px">
-<span style="align-self:flex-start;background:#F2B84B;color:#1B1A17;padding:10px 18px;border-radius:8px;font-size:clamp(20px,2.8vw,30px);line-height:1.2;font-weight:700;letter-spacing:.04em;text-transform:uppercase">Concurso Procuraduría 2026 · Preventa de 30 cupos</span>
-<h1 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(24px,3vw,34px);line-height:1.2">Prepárate para la prueba escrita de la Procuraduría con un tutor de IA que te explica por qué fallaste cada pregunta</h1>
-<p style="margin:0;font-size:19px;color:#4A463E">Para quienes ya se inscribieron al concurso «Mérito Construyendo Excelencia». Simulacros cronometrados, plan de estudio según tus puntajes y seguimiento semanal. Precio de preventa solo para los primeros 30 aspirantes.</p>
-<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-<a href="https://checkout.nequi.wompi.co/l/rRLeQI" target="_blank" rel="noopener" style="background:#1F5C4A;color:#FFFFFF;text-decoration:none;font-weight:600;padding:16px 30px;border-radius:8px;font-size:18px">Reservar mi cupo</a>
-<span style="font-size:15px;color:#4A463E">Devolución del 100 % si no abrimos en la fecha prometida</span>
-</div>
-</div>
-<div style="background:#FFFFFF;border:1px solid #DDD7C9;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px">
-<span style="font-size:14px;font-weight:600;color:#4A463E">Pregunta 14 de tu simulacro · 00:48 restantes</span>
-<p style="margin:0;font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.35">Según el Decreto Ley 262 de 2000, ¿qué es la norma reguladora de todo concurso de méritos en la Procuraduría y obliga tanto a la administración como a los participantes?</p>
-<div style="display:flex;flex-direction:column;gap:8px;font-size:16px">
-<div style="border:1px solid #DDD7C9;border-radius:8px;padding:10px 14px">A. El manual de funciones del empleo</div>
-<div style="border:2px solid #1F5C4A;border-radius:8px;padding:9px 13px;font-weight:600">B. La convocatoria <span style="font-weight:500;color:#1F5C4A">· Respuesta correcta</span></div>
-<div style="border:1px solid #1B1A17;background:#F6F3EC;border-radius:8px;padding:10px 14px">C. La Ley 909 de 2004 <span style="color:#4A463E">· Tu respuesta</span></div>
-<div style="border:1px solid #DDD7C9;border-radius:8px;padding:10px 14px">D. La lista de elegibles</div>
-</div>
-<div style="background:#F6F3EC;border-radius:10px;padding:16px;font-size:16px"><strong>Tutor IA:</strong> Elegiste la C, pero la correcta es la B. La Ley 909 de 2004 regula la carrera general; la Procuraduría tiene una carrera especial regida por el Decreto Ley 262 de 2000, y según su artículo 195 la convocatoria es la norma reguladora del concurso y obliga a la administración y a los participantes. Estudia el Título XIV de ese decreto (proceso de selección).</div>
-<span style="font-size:13px;color:#4A463E">Pregunta de ejemplo elaborada a partir de la normatividad pública (Decreto Ley 262 de 2000). No es una pregunta oficial del examen.</span>
-</div>
+<style>
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.area{font-size:14px;font-weight:600;color:var(--pen);background:var(--penbg);padding:4px 10px;border-radius:99px}
+.q{font-size:clamp(19px,3vw,22px);font-weight:600;line-height:1.35;margin:16px 0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt span{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--soft);display:grid;place-items:center;font-size:13px;font-weight:600}
+.opt[aria-pressed=true]{border-color:var(--pen);background:var(--penbg)}
+.opt[aria-pressed=true] span{background:var(--pen);border-color:var(--pen);color:var(--onpen)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+</style>
+<main class="wrap hidden" id="quiz">
+  <div class="brand"><img alt="Elegible" width="154" height="44" src="data:image/webp;base64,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"></div>
+  <div class="top"><span class="area" id="area"></span><span class="small muted" id="count"></span></div>
+  <div class="sheet" id="sheet1" aria-hidden="true"></div>
+  <p class="q" id="qtext"></p>
+  <div class="opts" id="opts"></div>
+  <div class="nav">
+    <button class="btn ghost" type="button" id="prev">Anterior</button>
+    <button class="btn" type="button" id="next" disabled>Siguiente</button>
+  </div>
+</main>
+
+<style>
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0}
+.score b{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:clamp(64px,14vw,104px);line-height:1;color:var(--pen)}
+.meter{position:relative;height:14px;border-radius:99px;background:var(--line);margin:8px 0 26px}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--pen)}
+.meter em{position:absolute;top:-6px;bottom:-6px;left:65%;width:3px;border-radius:2px;background:var(--dot)}
+.meter small{position:absolute;top:20px;left:65%;transform:translateX(-50%);font-size:13px;white-space:nowrap}
+.rows{display:grid;gap:14px;margin:12px 0 28px}
+.row .lab{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.bar{height:10px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pen)}
+.cta{border:1.5px solid var(--pen);border-radius:16px;padding:20px;background:var(--penbg);margin:24px 0;position:relative}.cta::after{content:"";position:absolute;top:-9px;right:22px;width:18px;height:18px;border-radius:50%;background:var(--dot)}
+.cta .btn{width:100%;margin-top:8px}
+details{border-top:1.5px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.rev{list-style:none;padding:0;margin:8px 0;display:grid;gap:14px}
+.rev li{padding-left:14px;border-left:3px solid var(--bad)}
+</style>
+<main class="wrap hidden" id="res">
+  <div class="brand"><img alt="Elegible" width="154" height="44" src="data:image/webp;base64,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"></div>
+  <p class="muted small" style="margin:0">Tu resultado</p>
+  <h2 id="rtitle"></h2>
+  <div class="score"><b id="rscore"></b><span class="muted">de 100</span></div>
+  <div class="meter" aria-hidden="true"><i id="rbar"></i><em></em><small>65 para seguir</small></div>
+  <div class="sheet" id="sheet2" aria-hidden="true"></div>
+  <p class="small muted" style="margin-top:-8px">Verde relleno: acertaste · Círculo rojo: fallaste</p>
+  <div class="rows" id="rows"></div>
+  <div class="cta">
+    <h2 style="font-size:24px">Recibe tu plan por WhatsApp</h2>
+    <p style="margin:0">Te respondemos con tu plan de estudio por semanas, empezando por tu área más débil.</p>
+    <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar mi resultado por WhatsApp</a>
+    <p class="small muted" style="margin:10px 0 0">Si el botón no abre, escribe al WhatsApp 300 134 8259.</p>
+  </div>
+  <details><summary id="revsum">Revisar mis errores</summary><ol class="rev" id="rev"></ol></details>
+</main>
+
+<style>
+.plan{border:1.5px solid var(--line);border-radius:16px;padding:22px;margin-top:8px;background:var(--card)}
+.price{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:6px 0 4px}
+.price b{font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--pen);font-size:40px;white-space:nowrap}.price s{color:var(--soft);white-space:nowrap}
+.plan ul{padding-left:20px;margin:12px 0 16px}.plan li{margin:4px 0}
+footer{border-top:1.5px solid var(--line);margin-top:32px;padding-top:16px}
+</style>
+<section class="wrap hidden" id="offer" style="padding-top:0">
+  <div class="plan">
+    <p class="muted small" style="margin:0">Plan Elegible Procuraduría · hasta el día de tu prueba</p>
+    <div class="price"><b>COP 99.000</b><s>COP 149.000</s></div>
+    <p class="small" style="margin:0">Precio fundador para las primeras 100 personas.</p>
+    <ul>
+      <li>Plan de estudio semanal según tu diagnóstico y tu nivel de empleo</li>
+      <li>Un simulacro nuevo cada semana con explicación de cada respuesta</li>
+      <li>Resolvemos tus dudas por WhatsApp en menos de 24 horas</li>
+      <li>Acceso a la plataforma completa desde su apertura el 25 de enero de 2027</li>
+    </ul>
+    <a class="btn" id="wa2" href="#" target="_blank" rel="noopener" style="width:100%">Quiero el precio fundador</a>
+  </div>
+  <footer class="small muted">
+    <p>Elegible es un servicio privado de preparación. No está afiliado a la Procuraduría General de la Nación ni a la Universidad de Antioquia. Las preguntas son de práctica, escritas por Elegible a partir de la Constitución y las normas citadas; no son preguntas oficiales. La fecha de la prueba escrita se publica solo en el portal oficial del concurso.</p>
+  </footer>
 </section>
 
-<section style="background:#EAE4D6;padding:72px 24px">
-<div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
-<h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vw,38px);line-height:1.2">El problema</h2>
-<p style="margin:0;font-size:20px">Más de 295.000 inscripciones para cerca de 3.000 empleos, y la prueba de conocimientos es eliminatoria: necesitas al menos 65 de 100 para seguir. Haces simulacros, ves la nota y no sabes qué corregir. Las academias son costosas y los bancos de preguntas no te explican nada.</p>
-</div>
-</section>
-
-<section style="max-width:1120px;margin:0 auto;padding:80px 24px;display:flex;flex-direction:column;gap:36px">
-<h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vw,38px)">Qué recibes</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
-<div style="background:#FFFFFF;border:1px solid #DDD7C9;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:18px">Simulacros cronometrados</strong><span style="color:#4A463E;font-size:16px">Organizados por los dos núcleos de la prueba, el general y el de tu empleo, para que llegues al examen sin sorpresas con el tiempo.</span></div>
-<div style="background:#FFFFFF;border:1px solid #DDD7C9;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:18px">Tutor con IA</strong><span style="color:#4A463E;font-size:16px">Te explica, pregunta por pregunta, por qué fallaste y qué norma estudiar.</span></div>
-<div style="background:#FFFFFF;border:1px solid #DDD7C9;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:18px">Plan de estudio</strong><span style="color:#4A463E;font-size:16px">Se ajusta a tus puntajes: estudias primero lo que más te cuesta.</span></div>
-<div style="background:#FFFFFF;border:1px solid #DDD7C9;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:18px">Resumen semanal</strong><span style="color:#4A463E;font-size:16px">Ves tu avance cada semana y sabes si vas a tiempo para la prueba.</span></div>
-</div>
-</section>
-
-<section id="reservar" style="background:#1F5C4A;color:#FFFFFF;padding:80px 24px">
-<div style="max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px;align-items:start">
-<div style="display:flex;flex-direction:column;gap:20px">
-<h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vw,38px);line-height:1.2">Cómo funciona la preventa</h2>
-<ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:18px">
-<li>Reservas tu cupo con tu primer pago.</li>
-<li>Te avisamos por WhatsApp cuando abra la plataforma, el <strong>25 de enero de 2027</strong>.</li>
-<li>Si no abrimos en esa fecha, <strong>te devolvemos el 100 %</strong>.</li>
-</ol>
-</div>
-<div style="background:#FFFFFF;color:#1B1A17;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:14px">
-<span style="font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8A5A12">Precio de preventa</span>
-<div style="font-family:Fraunces,Georgia,serif;font-size:44px;font-weight:700;line-height:1.1">$39.000 <span style="font-size:18px;font-family:Inter,system-ui,sans-serif;font-weight:500">COP / mes</span></div>
-<p style="margin:0;font-size:16px;color:#4A463E">Congelado mientras mantengas tu suscripción. Después del lanzamiento el precio será $55.000 al mes.</p>
-<p style="margin:0;font-weight:600">Cupos: 30 en total. Quedan 30.</p>
-<a href="https://checkout.nequi.wompi.co/l/rRLeQI" target="_blank" rel="noopener" style="background:#1F5C4A;color:#FFFFFF;text-decoration:none;font-weight:600;padding:16px 24px;border-radius:8px;text-align:center;font-size:18px">Reservar mi cupo</a>
-<span style="font-size:13px;color:#4A463E">¿Dudas? <a href="https://wa.me/573001348259" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></span>
-</div>
-</div>
-</section>
-
-<section style="max-width:760px;margin:0 auto;padding:80px 24px;display:flex;flex-direction:column;gap:28px">
-<h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vw,38px)">Preguntas frecuentes</h2>
-<div style="display:flex;flex-direction:column;gap:6px"><strong style="font-size:18px">¿Usan preguntas oficiales de exámenes anteriores?</strong><span style="color:#4A463E">No. Nuestras preguntas son propias y se basan en la normatividad pública.</span></div>
-<div style="display:flex;flex-direction:column;gap:6px"><strong style="font-size:18px">¿Cuándo es la prueba escrita?</strong><span style="color:#4A463E">La Procuraduría y la Universidad de Antioquia aún no publican la fecha oficial. Según lo divulgado, está prevista para mayo de 2027. Confírmala siempre en el portal oficial del concurso.</span></div>
-<div style="display:flex;flex-direction:column;gap:6px"><strong style="font-size:18px">¿Esto es oficial de la Procuraduría?</strong><span style="color:#4A463E">No. Es una preparación independiente, sin relación con la Procuraduría ni con la Universidad de Antioquia.</span></div>
-<div style="display:flex;flex-direction:column;gap:6px"><strong style="font-size:18px">¿Garantizan que pasaré?</strong><span style="color:#4A463E">No. Garantizamos una preparación más ordenada y con retroalimentación real.</span></div>
-<div style="display:flex;flex-direction:column;gap:6px"><strong style="font-size:18px">¿Quién está detrás?</strong><span style="color:#4A463E">Elegible es un proyecto independiente creado por Alexander Montealegre Ramírez, ingeniero de sistemas, especialista en dirección de organizaciones y magíster en administración de organizaciones, con experiencia en dirección y en coordinación de formación profesional. Elegible nace para que quien se prepara para un concurso de méritos no solo vea su nota, sino que entienda cada error y sepa qué estudiar a continuación.</span></div>
-</section>
-
-<section style="background:#EAE4D6;padding:72px 24px;text-align:center">
-<div style="max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:20px;align-items:center">
-<h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vw,38px);line-height:1.2">Reserva hoy y empieza a prepararte con método</h2>
-<a href="https://checkout.nequi.wompi.co/l/rRLeQI" target="_blank" rel="noopener" style="background:#1F5C4A;color:#FFFFFF;text-decoration:none;font-weight:600;padding:16px 30px;border-radius:8px;font-size:18px">Reservar mi cupo</a>
-</div>
-</section>
-
-<footer style="max-width:1120px;margin:0 auto;padding:28px 24px;font-size:14px;color:#4A463E">Elegible · Contacto: <a href="https://wa.me/573001348259" target="_blank" rel="noopener">WhatsApp 300 134 8259</a> · Proyecto independiente, sin vínculo con la Procuraduría General de la Nación ni con la Universidad de Antioquia.</footer>
-
-</div>
+<script>
+{
+const AREAS=["Constitución y Ministerio Público","Régimen disciplinario","Función pública y procedimiento","Competencias comportamentales"];
+const Q=[
+[0,"Según la Constitución, ¿quién es el supremo director del Ministerio Público?",["El Defensor del Pueblo","El Procurador General de la Nación","El Fiscal General de la Nación","El Contralor General de la República"],1,"Art. 275 de la Constitución."],
+[0,"¿Quién elige al Procurador General de la Nación?",["El Presidente de la República","La Cámara de Representantes","El Senado, de una terna del Presidente, la Corte Suprema y el Consejo de Estado","La Corte Constitucional"],2,"Art. 276 de la Constitución."],
+[0,"¿Cuál es el periodo del Procurador General de la Nación?",["Dos años","Cuatro años","Seis años","Ocho años"],1,"Art. 276: periodo de cuatro años."],
+[0,"Según el artículo 118 de la Constitución, ¿quién NO ejerce el Ministerio Público?",["El Defensor del Pueblo","Los personeros municipales","El Contralor General de la República","Los procuradores delegados"],2,"El Contralor ejerce control fiscal, no Ministerio Público."],
+[0,"¿Quién elige al personero municipal?",["El alcalde","El concejo municipal","El Procurador General","La asamblea departamental"],1,"Art. 313, numeral 8."],
+[0,"¿Quién elige al Defensor del Pueblo?",["El Senado, de terna de la Corte Suprema","El Presidente de la República","La Cámara de Representantes, de terna del Presidente","El Procurador General"],2,"Art. 281 de la Constitución."],
+[0,"¿Cuál de estas funciones ejerce directamente el Procurador General según el art. 278?",["Investigar y acusar delitos ante los jueces","Presentar proyectos de ley sobre materias de su competencia","Ejercer el control fiscal sobre los recursos públicos","Juzgar al Presidente de la República"],1,"Art. 278. Acusar delitos es de la Fiscalía y el control fiscal, de la Contraloría."],
+[0,"Las funciones misionales de la Procuraduría se agrupan en:",["Preventiva, de intervención y disciplinaria","Fiscal, penal y disciplinaria","Legislativa, de control y judicial","Preventiva, fiscal y electoral"],0,"Son las tres funciones misionales de la entidad."],
+[0,"Frente a otras autoridades disciplinarias, el poder disciplinario de la Procuraduría es:",["Subsidiario","Residual","Preferente","Consultivo"],2,"Art. 277, numeral 6: lo ejerce de forma preferente."],
+[0,"Si en una entidad se detecta un detrimento al patrimonio público, ¿quién adelanta el proceso de responsabilidad fiscal?",["La Procuraduría","La Contraloría","La Defensoría del Pueblo","La personería"],1,"Art. 267: el control fiscal es de la Contraloría."],
+[1,"¿Qué ley contiene el Código General Disciplinario?",["Ley 734 de 2002","Ley 1952 de 2019","Ley 1474 de 2011","Ley 80 de 1993"],1,"La Ley 1952 de 2019 reemplazó a la Ley 734 de 2002."],
+[1,"¿Qué ley reformó el Código General Disciplinario antes de su entrada en vigencia?",["Ley 1755 de 2015","Ley 2094 de 2021","Ley 909 de 2004","Ley 1712 de 2014"],1,"La Ley 2094 de 2021."],
+[1,"Las faltas disciplinarias se clasifican en:",["Graves y leves","Gravísimas, graves y leves","Dolosas y penales","Administrativas y fiscales"],1,"Clasificación del Código General Disciplinario."],
+[1,"Una novedad de la Ley 2094 de 2021 fue:",["Eliminar la falta gravísima","Separar las funciones de instrucción y de juzgamiento","Trasladar lo disciplinario a la Fiscalía","Suprimir la segunda instancia"],1,"Quien investiga ya no es quien juzga."],
+[1,"En materia disciplinaria, la responsabilidad objetiva:",["Se aplica a las faltas leves","Está proscrita: solo se sanciona a título de dolo o culpa","Se aplica a los particulares","Depende del nivel del cargo"],1,"Principio de culpabilidad."],
+[1,"Un particular que ejerce funciones públicas:",["Nunca es sujeto disciplinable","Puede ser disciplinado por esas funciones","Solo responde penalmente","Solo responde ante la Contraloría"],1,"El Código incluye como destinatarios a particulares que ejercen funciones públicas."],
+[1,"¿Qué sanción corresponde a una falta leve culposa?",["Destitución","Multa","Amonestación escrita","Suspensión"],2,"Las leves culposas se sancionan con amonestación escrita."],
+[1,"¿Qué sanción corresponde a una falta gravísima dolosa?",["Amonestación escrita","Multa","Destitución e inhabilidad general","Llamado de atención verbal"],2,"Es la sanción más severa del régimen."],
+[1,"Si después de la falta se expide una norma disciplinaria más favorable al investigado:",["Se aplica siempre la norma anterior","Se aplica la más favorable","Se archiva el proceso","Decide el jefe de la entidad"],1,"Principio de favorabilidad (art. 29 de la Constitución)."],
+[1,"En una entidad del Estado, la acción disciplinaria interna la adelanta:",["La oficina de control disciplinario interno, sin perjuicio del poder preferente de la Procuraduría","Exclusivamente la Procuraduría","La oficina jurídica","El sindicato"],0,"Las oficinas internas actúan, y la Procuraduría puede asumir."],
+[2,"¿Cuál es el término general para resolver un derecho de petición?",["5 días hábiles","10 días hábiles","15 días hábiles","30 días hábiles"],2,"Ley 1755 de 2015, art. 14."],
+[2,"¿En qué término se resuelve una petición de documentos?",["5 días","10 días","15 días","30 días"],1,"Ley 1755 de 2015: diez días."],
+[2,"¿En qué término se resuelve una consulta a una autoridad?",["10 días","15 días","20 días","30 días"],3,"Ley 1755 de 2015: treinta días."],
+[2,"¿Cuál NO es un principio de la función administrativa del art. 209?",["Celeridad","Publicidad","Imparcialidad","Rentabilidad"],3,"El art. 209 nombra igualdad, moralidad, eficacia, economía, celeridad, imparcialidad y publicidad."],
+[2,"Según el art. 125 de la Constitución, la regla general es que los empleos del Estado son:",["De libre nombramiento","De carrera","De elección popular","Temporales"],1,"Las excepciones las fija la propia norma."],
+[2,"Según el art. 122, no habrá empleo público que no tenga:",["Un salario superior al mínimo","Funciones detalladas en ley o reglamento","Un jefe inmediato","Una oficina física"],1,"Art. 122 de la Constitución."],
+[2,"¿En qué plazo se interponen los recursos de reposición y apelación?",["Dentro de los 5 días siguientes","Dentro de los 10 días siguientes a la notificación","En cualquier momento","Dentro del mes siguiente"],1,"Ley 1437 de 2011, art. 76."],
+[2,"Si pasan tres meses sin respuesta a una petición, en general se entiende que:",["Fue negada (silencio administrativo negativo)","Fue aprobada","Caducó","Debe radicarse de nuevo"],0,"Ley 1437 de 2011, art. 83."],
+[2,"¿Qué ley regula la transparencia y el acceso a la información pública?",["Ley 1581 de 2012","Ley 1712 de 2014","Ley 1437 de 2011","Ley 909 de 2004"],1,"La 1581 es de protección de datos personales."],
+[2,"¿En qué plazo máximo debe decidirse una acción de tutela?",["5 días","10 días","15 días","30 días"],1,"Art. 86 de la Constitución."],
+[3,"Un ciudadano llega molesto porque su trámite lleva semanas sin respuesta. ¿Qué haces?",["Le pides que vuelva otro día","Lo escuchas, revisas el estado, le explicas y le das una fecha realista con seguimiento","Le dices que no es tu área","Le prometes respuesta hoy aunque no sea posible"],1,"Orientación al usuario con compromiso cumplible."],
+[3,"Un compañero no entrega su parte y eso pone en riesgo una entrega del equipo. ¿Qué haces?",["Haces su trabajo sin decir nada","Lo hablas directamente, ofreces apoyo y, si sigue igual, lo informas al jefe","Lo reportas de inmediato sin hablar con él","Entregas solo tu parte"],1,"Trabajo en equipo: primero el diálogo y luego escalar."],
+[3,"Un conocido te pide agilizar su trámite. ¿Qué haces?",["Lo ayudas porque es un favor pequeño","Le explicas que sigue el turno normal y, si tienes interés, te declaras impedido","Le pides a otro funcionario que lo haga","Ignoras el mensaje"],1,"Transparencia y manejo de conflictos de interés."],
+[3,"La entidad implementa un sistema nuevo que cambia tu forma de trabajar. ¿Qué haces?",["Sigues con el método anterior","Te capacitas, lo usas y propones mejoras con base en tu experiencia","Esperas a que otros lo aprendan","Te quejas con el equipo"],1,"Adaptación al cambio."],
+[3,"Tienes tres tareas con plazos que coinciden. ¿Qué haces?",["Haces la más fácil primero","Priorizas por impacto y fecha, e informas al jefe si alguna está en riesgo","Trabajas en las tres a la vez sin plan","Esperas a que te digan cuál va primero"],1,"Orientación a resultados con comunicación oportuna."],
+[3,"Descubres un error tuyo en un documento ya enviado. ¿Qué haces?",["Esperas a ver si alguien lo nota","Lo informas y lo corriges de inmediato","Culpas al sistema","Lo corriges sin avisar"],1,"Compromiso y responsabilidad."],
+[3,"Tu jefe te da retroalimentación negativa sobre un informe. ¿Qué haces?",["La defiendes punto por punto","Pides ejemplos concretos y acuerdas cómo mejorar","Cambias de tema","Le pides a otro que haga el próximo informe"],1,"Aprendizaje continuo."],
+[3,"Un periodista te pide información reservada de un caso. ¿Qué haces?",["Se la das sin el nombre del investigado","No la entregas y lo remites al canal oficial de comunicaciones","La compartes porque es de interés público","Le das una pista"],1,"Reserva y uso adecuado de la información."],
+[3,"Dos compañeros discuten y eso afecta el trabajo del grupo. ¿Qué haces?",["Tomas partido por uno","Facilitas una conversación centrada en el problema, no en las personas","Lo ignoras","Lo comentas con el resto del equipo"],1,"Manejo de conflictos."],
+[3,"Ves que un procedimiento de tu área desperdicia tiempo. ¿Qué haces?",["Lo cambias por tu cuenta","Documentas el problema y propones una mejora con datos a tu jefe","Te adaptas sin decir nada","Lo criticas en reuniones"],1,"Iniciativa con canales institucionales."]
+];
+const WA="573001348259";
+let i=0,ans=Array(Q.length).fill(null),nombre="",nivel="",src="";
+try{src=new URLSearchParams(location.search).get("src")||""}catch(e){}
+const $=id=>document.getElementById(id);
+function sheet(el,mode){el.innerHTML=Q.map((q,k)=>{let c="";if(mode==="quiz"){c=ans[k]!==null?"on":"";if(k===i)c+=" now"}else if(mode==="res"){c=ans[k]===q[3]?"ok":"no"}return '<i class="'+c+'"></i>'}).join("")}
+sheet($("sheet0"),"none");
+try{const s=JSON.parse(localStorage.getItem("elegible-diag")||"null");if(s){nombre=s.nombre||"";nivel=s.nivel||"";$("nombre").value=nombre;$("nivel").value=nivel}}catch(e){}
+$("f").addEventListener("submit",e=>{e.preventDefault();nombre=$("nombre").value.trim();nivel=$("nivel").value;if(!nombre||!nivel)return;try{localStorage.setItem("elegible-diag",JSON.stringify({nombre,nivel}))}catch(e){}$("start").parentElement.classList.add("hidden");$("quiz").classList.remove("hidden");draw();window.scrollTo(0,0)});
+function draw(){const q=Q[i];$("area").textContent=AREAS[q[0]];$("count").textContent="Pregunta "+(i+1)+" de "+Q.length;$("qtext").textContent=q[1];
+$("opts").innerHTML=q[2].map((o,k)=>'<button type="button" class="opt" data-k="'+k+'" aria-pressed="'+(ans[i]===k)+'"><span>'+"ABCD"[k]+'</span><div></div></button>').join("");
+[...$("opts").children].forEach((b,k)=>{b.querySelector("div").textContent=q[2][k];b.addEventListener("click",()=>{ans[i]=k;draw()})});
+$("prev").style.visibility=i?"visible":"hidden";$("next").disabled=ans[i]===null;$("next").textContent=i===Q.length-1?"Ver mi resultado":"Siguiente";sheet($("sheet1"),"quiz")}
+$("prev").addEventListener("click",()=>{if(i>0){i--;draw()}});
+$("next").addEventListener("click",()=>{if(ans[i]===null)return;if(i<Q.length-1){i++;draw();window.scrollTo(0,0)}else result()});
+function result(){const per=[0,0,0,0];let ok=0;Q.forEach((q,k)=>{if(ans[k]===q[3]){ok++;per[q[0]]++}});const sc=Math.round(ok/Q.length*100);
+$("quiz").classList.add("hidden");$("res").classList.remove("hidden");$("offer").classList.remove("hidden");
+$("rtitle").textContent=sc>=65?nombre+", hoy pasarías el corte, pero con poco margen frente a más de 200 mil aspirantes.":nombre+", hoy no alcanzarías el 65. Todavía hay tiempo para cerrarlo.";
+if(sc>=85)$("rtitle").textContent=nombre+", vas fuerte. Ahora toca sostenerlo hasta el día de la prueba.";
+$("rscore").textContent=sc;$("rbar").style.width=sc+"%";sheet($("sheet2"),"res");
+const low=per.indexOf(Math.min(...per));
+$("rows").innerHTML=AREAS.map((a,k)=>'<div class="row"><div class="lab"><span></span><span>'+per[k]+'/10</span></div><div class="bar"><i style="width:'+per[k]*10+'%"></i></div></div>').join("");
+[...$("rows").children].forEach((r,k)=>{r.querySelector("span").textContent=AREAS[k]+(k===low?" · tu prioridad":"")});
+const wrong=Q.map((q,k)=>[q,k]).filter(([q,k])=>ans[k]!==q[3]);
+$("revsum").textContent="Revisar mis errores ("+wrong.length+")";
+$("rev").innerHTML=wrong.map(()=>'<li><b></b><br><span class="small"></span></li>').join("");
+[...$("rev").children].forEach((li,n)=>{const [q,k]=wrong[n];li.querySelector("b").textContent=q[1];li.querySelector("span").textContent="Correcta: "+q[2][q[3]]+". "+q[4]});
+const msg="Hola Elegible, soy "+nombre+". Hice el diagnóstico Procuraduría (nivel "+nivel+"). Puntaje: "+sc+"/100. Constitución "+per[0]+"/10, Disciplinario "+per[1]+"/10, Función pública "+per[2]+"/10, Comportamental "+per[3]+"/10. Quiero mi plan de estudio."+(src?" [fuente: "+src+"]":"");
+$("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+$("wa2").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Elegible, soy "+nombre+" (puntaje "+sc+"/100). Quiero el plan Procuraduría con precio fundador de COP 99.000."+(src?" [fuente: "+src+"]":""));
+window.scrollTo(0,0)}
+}
+</script>
 </body>
 </html>
+
