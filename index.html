@@ -248,9 +248,13 @@ const wrong=Q.map((q,k)=>[q,k]).filter(([q,k])=>ans[k]!==q[3]);
 $("revsum").textContent="Revisar mis errores ("+wrong.length+")";
 $("rev").innerHTML=wrong.map(()=>'<li><b></b><br><span class="small"></span></li>').join("");
 [...$("rev").children].forEach((li,n)=>{const [q,k]=wrong[n];li.querySelector("b").textContent=q[1];li.querySelector("span").textContent="Mejor respuesta: "+q[2][q[3]]+". "+q[4]});
-const msg="Hola Elegible, soy "+nombre+". Hice el diagnóstico Procuraduría. Cargo: "+cargo+(conv?" (convocatoria "+conv+"-2026)":"")+". Puntaje: "+sc+"/100 (zona: "+zona+"). Tiempo: "+fmt(dur)+". Constitución "+per[0]+"/10, Disciplinario "+per[1]+"/10, Función pública "+per[2]+"/10, Comportamental "+per[3]+"/10, Casos "+per[4]+"/8. Quiero mi plan de estudio."+(src?" [fuente: "+src+"]":"");
+const CORTO=["Constitución","Disciplinario","Función pública","Comportamental","Casos"];
+const desglose=CORTO.map((a,k)=>a+" "+per[k]+"/"+tot[k]).join(", ");
+const datos="Cargo: "+cargo+(conv?" (convocatoria "+conv+"-2026)":"")+". Puntaje: "+sc+"/100 (zona: "+zona+"). Tiempo: "+fmt(dur)+". "+desglose+". Área a reforzar: "+CORTO[low]+".";
+const fuente=" [fuente: "+(src||"directo")+"]";
+const msg="Hola Elegible, soy "+nombre+". Hice el diagnóstico Procuraduría. "+datos+" Quiero mi plan de estudio."+fuente;
 $("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
-$("wa2").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Elegible, soy "+nombre+" (cargo "+cargo+(conv?", convocatoria "+conv+"-2026":"")+", puntaje "+sc+"/100). Quiero el plan Procuraduría con precio fundador de COP 99.000."+(src?" [fuente: "+src+"]":""));
+$("wa2").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Elegible, soy "+nombre+". Quiero el plan Procuraduría con precio fundador de COP 99.000. "+datos+fuente);
 window.scrollTo(0,0)}
 }
 </script>
