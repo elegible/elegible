@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico Saber 11</title>
+<meta name="claude:search" content="Diagnóstico interactivo de 50 preguntas tipo Saber 11 (Icfes) en lectura crítica, matemáticas, sociales y ciudadanas, ciencias naturales e inglés. El estudiante responde una pregunta a la vez sobre una hoja de respuestas con burbujas y al final ve su puntaje estimado por área, nivel de desempeño, plan de estudio hasta el examen y la explicación de cada respuesta. Parecido a un simulacro o prueba diagnóstica preicfes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro, alentador, de estudio serio para un bachiller
+   IDEA: la hoja de respuestas del Icfes: burbujas que se rellenan con lápiz
+   PICTURE: la pregunta activa y sus burbujas A-D, grande; al final, barras por área
+   COLOUR and TYPE: papel blanco, tinta azul profundo, amarillo lápiz de acento; Schibsted Grotesk
+   LAYOUT: una columna tranquila, progreso arriba como franja de la hoja */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#11151c);--paper:light-dark(#fff,#1a2029);--ink:light-dark(#141a24,#e9ecf1);--mut:light-dark(#5b6472,#9aa4b2);--line:light-dark(#dcdcd5,#2c3440);--blue:light-dark(#1d3f8f,#8fb0ff);--blue2:light-dark(#e7ecf8,#1f2b45);--pen:#f2b705;--ok:light-dark(#1f7a4d,#6fd3a0);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:19px}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.mut{color:var(--mut)}.sm{font-size:14px}
+button,input{font:inherit}
+.btn{min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:var(--paper);font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.intro .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.sheet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:18px;background:var(--blue2);border-radius:12px}
+.sheet div{display:flex;gap:4px;justify-content:center}.sheet i{width:14px;height:14px;border:1.5px solid var(--blue);border-radius:50%}
+.sheet i.f{background:var(--blue)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:22px 0}
+.areas div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.areas b{display:block;font-size:15px}
+.field{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.field input{min-height:46px;font-size:16px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1 1 220px}
+.count{display:inline-block;background:var(--pen);color:#141a24;font-weight:700;border-radius:8px;padding:2px 10px}
+@media(max-width:600px){.intro .top{grid-template-columns:1fr}}
+</style>
+<main class="wrap">
+<section id="intro" class="intro">
+  <div class="top">
+    <div>
+      <h1>Diagnóstico Saber 11</h1>
+      <p>50 preguntas tipo Icfes, 10 por cada prueba. Al terminar verás tu puntaje estimado por área, en qué estás fuerte, qué reforzar y un plan semana a semana hasta el examen.</p>
+      <p class="sm">Examen calendario B: <b>domingo 18 de abril de 2027</b> · faltan <span class="count" id="dias">—</span></p>
+    </div>
+    <div class="sheet" id="sheet" aria-hidden="true"></div>
+  </div>
+  <div class="areas">
+    <div><b>Lectura crítica</b>Comprender, interpretar y evaluar textos</div>
+    <div><b>Matemáticas</b>Interpretar, formular y argumentar</div>
+    <div><b>Sociales y ciudadanas</b>Constitución, historia, perspectivas</div>
+    <div><b>Ciencias naturales</b>Biología, química y física</div>
+    <div><b>Inglés</b>Avisos, diálogos, gramática y lectura</div>
+  </div>
+  <div class="card">
+    <h3>Antes de empezar</h3>
+    <p class="sm mut">Hazlo sin calculadora ni celular, como en el examen real. Calcula unos 60 minutos. Si no sabes una respuesta, márcala igual: en el Saber 11 no se resta por errar. Tu avance se guarda en este navegador.</p>
+    <div class="field">
+      <input id="nombre" placeholder="Tu nombre" value="Juan José" aria-label="Nombre del estudiante">
+      <button class="btn" id="start">Empezar</button>
+      <button class="btn ghost hide" id="resume">Continuar donde iba</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0 12px}
+.prog{display:flex;gap:3px}.prog span{flex:1;height:8px;border-radius:3px;background:var(--line)}
+.prog span.d{background:var(--blue)}.prog span.c{background:var(--pen)}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut);margin-bottom:6px;flex-wrap:wrap}
+.ctx{background:var(--blue2);border-radius:10px;padding:14px 16px;margin:0 0 16px;font-size:15.5px;white-space:pre-line}
+.qt{font-size:19px;font-weight:500;margin:0 0 16px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;min-height:52px;padding:12px 14px;margin:0 0 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.opt .bb{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-weight:700;color:var(--blue);font-size:14px;transition:background .15s}
+.opt.sel{border-color:var(--blue)}.opt.sel .bb{background:var(--blue);color:var(--paper)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+</style>
+<section id="quiz" class="hide">
+  <div class="bar">
+    <div class="meta"><b id="area"></b><span id="num"></span></div>
+    <div class="prog" id="prog"></div>
+  </div>
+  <div class="card">
+    <div class="ctx hide" id="ctx"></div>
+    <p class="qt" id="qt"></p>
+    <div id="opts"></div>
+    <div class="nav">
+      <button class="btn ghost" id="prev">Anterior</button>
+      <button class="btn" id="next">Siguiente</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center}
+.big{font-size:clamp(56px,10vw,88px);font-weight:700;line-height:1;color:var(--blue)}
+.rows{display:grid;gap:14px}
+.row .lab{display:flex;justify-content:space-between;gap:8px;font-size:15px;margin-bottom:5px}
+.row .lab span{white-space:nowrap}
+.track{height:16px;border-radius:8px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;border-radius:8px;background:var(--blue)}
+.track i.lo{background:var(--bad)}.track i.mid{background:var(--pen)}
+.pill{display:inline-block;font-size:13px;border-radius:999px;padding:1px 9px;border:1px solid var(--line);margin-left:6px}
+.plan{border-collapse:collapse;width:100%;font-size:15px}
+.plan th,.plan td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.plan th{font-size:13px;color:var(--mut);font-weight:500}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev .tag{font-size:13px;font-weight:700}.rev .tag.ok{color:var(--ok)}.rev .tag.bad{color:var(--bad)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.acts a{text-decoration:none;display:inline-flex;align-items:center}
+section.res>*{margin-bottom:18px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<section id="res" class="res hide">
+  <div class="card hero">
+    <div>
+      <p class="mut sm" id="rname"></p>
+      <div class="big" id="glob">0</div>
+      <p class="sm mut">puntaje global estimado de 500</p>
+    </div>
+    <div class="rows" id="rows"></div>
+  </div>
+  <p class="sm mut">Estimación orientativa: el Icfes calcula los puntajes con un modelo estadístico propio sobre cientos de preguntas, así que este número sirve para ubicarse y medir avance, no para predecir el resultado exacto. El global usa la ponderación oficial (lectura, matemáticas, sociales y naturales pesan 3; inglés pesa 1).</p>
+
+  <div class="card">
+    <h2 id="verdict"></h2>
+    <p id="vtext"></p>
+    <div class="acts">
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar resultado por WhatsApp</a>
+      <button class="btn ghost" id="copy">Copiar resultado</button>
+      <button class="btn ghost" id="again">Repetir diagnóstico</button>
+    </div>
+    <p class="sm mut" id="copied"></p>
+  </div>
+
+  <div class="card">
+    <h2>Plan de estudio hasta el 18 de abril</h2>
+    <p class="sm mut" id="plintro"></p>
+    <table class="plan stack"><thead><tr><th>Etapa</th><th>Fechas</th><th>Qué hacer</th></tr></thead><tbody id="plan"></tbody></table>
+    <p class="sm mut">Fechas Icfes 2027 para calendario B: registro ordinario del 1 de diciembre de 2026 al 29 de enero de 2027 (normalmente lo hace el colegio), examen el 18 de abril y resultados el 11 de junio.</p>
+  </div>
+
+  <div class="card">
+    <h2>Revisión pregunta por pregunta</h2>
+    <p class="sm mut">Lee la explicación de las que fallaste: ahí está el tema exacto que debes repasar.</p>
+    <div id="rev"></div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const AREAS={lc:'Lectura crítica',ma:'Matemáticas',sc:'Sociales y ciudadanas',cn:'Ciencias naturales',in:'Inglés'};
+const W={lc:3,ma:3,sc:3,cn:3,in:1};
+const T1=`En una ciudad se debate si convertir un parque del centro en parqueadero. Quienes apoyan la obra afirman que el comercio pierde clientes porque no hay dónde estacionar. Quienes se oponen responden que el parque es el único espacio verde del sector y que más parqueaderos atraen más carros, no más compradores. Un estudio de la cámara de comercio, citado por ambos bandos, indica que el 60 % de quienes compran en el centro llega a pie o en bus.`;
+const T2=`Durante la adolescencia el reloj biológico se retrasa: el cuerpo empieza a producir melatonina, la hormona del sueño, más tarde que en la niñez. Por eso muchos jóvenes no sienten sueño antes de la medianoche. Sin embargo, la jornada escolar suele comenzar muy temprano. El resultado es una deuda de sueño que afecta la memoria y la atención. Algunos colegios que retrasaron su hora de entrada reportaron mejores notas y menos ausencias.`;
+const T3=`Maria works at a hospital in Ibagué. She starts at 7 a.m. and finishes at 3 p.m. After work, she goes to the gym near her house. Maria likes her job because she can help people, although the hours are long and she sometimes works on Sundays.`;
+const Q=[
+{a:'lc',c:T1,q:'¿Cuál es la posición de quienes se oponen a la obra?',o:['El comercio del centro no necesita más clientes.','El parque tiene un valor ambiental y más parqueaderos no garantizan más compradores.','La cámara de comercio debe decidir el futuro del parque.','Los compradores deberían llegar en carro al centro.'],k:1,e:'Los opositores dan dos razones: el parque es el único espacio verde y más parqueaderos atraen carros, no compradores. Tema: identificar la tesis de un actor.'},
+{a:'lc',c:T1,q:'El dato del estudio de la cámara de comercio favorece principalmente a',o:['quienes apoyan la obra, porque prueba que faltan parqueaderos.','ninguno de los dos bandos, porque es un dato neutral.','quienes se oponen, porque muestra que la mayoría de compradores no llega en carro.','quienes apoyan la obra, porque la cámara representa al comercio.'],k:2,e:'Si el 60 % llega a pie o en bus, el parqueo no explica la mayoría de las compras. Que ambos lo citen no lo vuelve neutral. Tema: evaluar el uso de la evidencia.'},
+{a:'lc',c:T1,q:'¿Qué supone, sin decirlo, el argumento de quienes apoyan la obra?',o:['Que la falta de parqueo es la causa de que el comercio pierda clientes.','Que el parque está en mal estado.','Que los compradores prefieren el bus.','Que el estudio de la cámara es falso.'],k:0,e:'Afirman que se pierden clientes "porque no hay dónde estacionar": dan por hecho una relación de causa. Tema: supuestos implícitos.'},
+{a:'lc',c:T2,q:'¿Cuál es la idea principal del texto?',o:['La melatonina es una hormona que produce el cuerpo.','Los colegios deberían eliminar la jornada de la mañana.','El horario escolar temprano choca con el ritmo de sueño de los adolescentes y afecta su rendimiento.','Los jóvenes se acuestan tarde por usar el celular.'],k:2,e:'Todo el texto conecta el reloj biológico adolescente con la jornada temprana y sus efectos. La opción del celular no aparece en el texto. Tema: idea global.'},
+{a:'lc',c:T2,q:'En el texto, la expresión "Sin embargo" introduce',o:['una consecuencia de lo anterior.','un contraste entre el ritmo de sueño juvenil y el horario escolar.','un ejemplo de la producción de melatonina.','una conclusión final.'],k:1,e:'"Sin embargo" es un conector de oposición: los jóvenes tienen sueño tarde, pero deben madrugar. Tema: conectores.'},
+{a:'lc',c:T2,q:'¿Qué función cumple la última oración del texto?',o:['Presentar evidencia que respalda la relación entre sueño y rendimiento.','Contradecir la idea principal.','Definir el concepto de deuda de sueño.','Dar la opinión personal del autor.'],k:0,e:'Muestra un caso (colegios que cambiaron el horario) que apoya lo dicho antes. Tema: función de las partes de un texto.'},
+{a:'lc',q:'"Si dejamos que usen el celular en clase, después querrán usarlo en los exámenes, y al final nadie aprenderá nada." Este argumento es débil porque',o:['ataca a la persona y no a la idea.','supone, sin pruebas, que un paso llevará a una cadena de consecuencias extremas.','usa datos estadísticos falsos.','apela a la autoridad de un experto.'],k:1,e:'Es la falacia de la pendiente resbaladiza: encadena consecuencias cada vez peores sin mostrar que una lleve a la otra. Tema: falacias.'},
+{a:'lc',q:'¿Cuál de estos enunciados es una opinión y no un hecho?',o:['El Tolima limita con el departamento del Huila.','El Festival Folclórico Colombiano se celebra en Ibagué.','La música andina es la más bonita de Colombia.','El río Magdalena atraviesa varios departamentos.'],k:2,e:'"La más bonita" es un juicio de valor; los demás se pueden verificar. Tema: hecho vs. opinión.'},
+{a:'lc',q:'Una tabla muestra el tiempo diario en redes sociales de un curso: 0 a 1 h: 4 estudiantes; 1 a 3 h: 15; más de 3 h: 11. ¿Qué conclusión se apoya en la tabla?',o:['La mayoría de estudiantes usa redes más de 3 horas.','Las redes sociales bajan las notas del curso.','Más de la mitad del curso usa redes más de 1 hora al día.','Nadie en el curso deja de usar redes.'],k:2,e:'15 + 11 = 26 de 30 estudiantes superan 1 hora. La tabla no habla de notas y "0 a 1 h" puede incluir a quien no las usa. Tema: textos discontinuos.'},
+{a:'lc',q:'Un artículo sobre los beneficios de una bebida energizante fue escrito por el gerente de la empresa que la vende. Al leerlo críticamente, lo más importante es',o:['confiar en él porque el autor conoce el producto.','considerar que el autor tiene interés en que el producto se venda.','descartarlo porque toda publicidad es falsa.','fijarse solo en la extensión del texto.'],k:1,e:'Leer críticamente es preguntarse quién escribe y con qué interés; eso no obliga a descartarlo, sino a contrastarlo. Tema: intención y confiabilidad de fuentes.'},
+
+{a:'ma',q:'Un celular cuesta $800.000 y tiene un descuento del 15 %. ¿Cuánto se paga?',o:['$785.000','$680.000','$650.000','$120.000'],k:1,e:'15 % de 800.000 = 120.000; 800.000 − 120.000 = 680.000. Tema: porcentajes.'},
+{a:'ma',q:'Juan lleva notas de 3,5; 4,0 y 4,2. ¿Qué nota necesita en la cuarta para que su promedio sea exactamente 4,0?',o:['4,0','4,3','4,5','3,8'],k:1,e:'Para promediar 4,0 en 4 notas la suma debe ser 16. Ya tiene 11,7; le faltan 4,3. Tema: promedio.'},
+{a:'ma',q:'En una bolsa hay 3 balotas rojas, 5 azules y 2 verdes. Si se saca una al azar, ¿cuál es la probabilidad de que NO sea azul?',o:['1/5','3/10','1/2','5/8'],k:2,e:'No azules: 3 + 2 = 5 de 10 balotas, o sea 1/2. Tema: probabilidad.'},
+{a:'ma',q:'4 obreros pintan un colegio en 12 días. Trabajando al mismo ritmo, ¿cuántos días tardan 6 obreros?',o:['18 días','10 días','8 días','6 días'],k:2,e:'Más obreros, menos días: proporción inversa. 4 × 12 = 48 días-obrero; 48 ÷ 6 = 8. Tema: proporcionalidad inversa.'},
+{a:'ma',q:'Un taxi cobra $4.500 de banderazo más $1.200 por kilómetro. ¿Qué expresión da el costo C de un viaje de x kilómetros, y cuánto cuesta uno de 10 km?',o:['C = 4.500x + 1.200; $46.200','C = 1.200x + 4.500; $16.500','C = 5.700x; $57.000','C = 1.200x; $12.000'],k:1,e:'El banderazo es fijo y el kilómetro se multiplica: C = 1.200·10 + 4.500 = 16.500. Tema: función lineal.'},
+{a:'ma',q:'Un lote rectangular de 20 m por 15 m tiene una piscina circular de 3 m de radio. ¿Cuál es aproximadamente el área del lote sin la piscina? (usa π ≈ 3,14)',o:['291 m²','281,2 m²','271,7 m²','253,4 m²'],k:2,e:'Lote: 300 m². Piscina: 3,14 × 3² ≈ 28,26 m². 300 − 28,26 ≈ 271,7 m². Tema: áreas compuestas.'},
+{a:'ma',q:'Las ventas de una tienda fueron: enero 120, febrero 150, marzo 90 y abril 180 unidades. ¿Entre qué meses hubo el mayor aumento porcentual?',o:['Enero a febrero','Febrero a marzo','Marzo a abril','Enero a abril'],k:2,e:'Enero→febrero sube 25 %; marzo→abril pasa de 90 a 180, sube 100 %. Febrero→marzo es una caída. Tema: variación porcentual.'},
+{a:'ma',q:'Una escalera de 5 m está apoyada en una pared y su base queda a 3 m de la pared. ¿A qué altura toca la pared?',o:['2 m','4 m','8 m','√34 m'],k:1,e:'Teorema de Pitágoras: 5² = 3² + h², h² = 16, h = 4 m. Tema: Pitágoras.'},
+{a:'ma',q:'¿Cuál es la mediana de los datos 7, 3, 9, 4, 6, 8?',o:['6','6,5','6,2','7'],k:1,e:'Ordenados: 3, 4, 6, 7, 8, 9. Con 6 datos se promedian los dos centrales: (6 + 7) ÷ 2 = 6,5. Tema: medidas de tendencia central.'},
+{a:'ma',q:'Un estudiante afirma: "si duplico el lado de un cuadrado, su área también se duplica". Esta afirmación es',o:['correcta, porque el área es proporcional al lado.','incorrecta, porque el área se multiplica por 4.','correcta solo si el lado es mayor que 1.','incorrecta, porque el área se multiplica por 8.'],k:1,e:'Si el lado es L el área es L². Con lado 2L el área es 4L². Tema: argumentar y validar afirmaciones.'},
+
+{a:'sc',q:'A un estudiante le niegan la atención médica urgente que necesita y su vida está en riesgo. ¿Qué mecanismo es el más adecuado para proteger su derecho de forma inmediata?',o:['La acción popular','La acción de tutela','El derecho de petición','La revocatoria del mandato'],k:1,e:'La tutela protege derechos fundamentales (vida, salud en conexidad) y el juez debe decidir en máximo 10 días. Tema: mecanismos de protección de la Constitución de 1991.'},
+{a:'sc',q:'El Congreso aprueba una ley que un grupo de ciudadanos considera contraria a la Constitución. ¿Qué entidad decide si esa ley se ajusta a la Constitución?',o:['La Procuraduría General','El Consejo de Estado','La Corte Constitucional','La Registraduría'],k:2,e:'La Corte Constitucional es la guardiana de la Constitución y resuelve las demandas de inconstitucionalidad. Tema: ramas del poder y organismos.'},
+{a:'sc',q:'Los habitantes de un municipio están insatisfechos porque el alcalde no cumple su programa de gobierno. ¿Qué mecanismo de participación pueden usar?',o:['La consulta previa','La revocatoria del mandato','La acción de cumplimiento','El cabildo abierto para destituirlo'],k:1,e:'La revocatoria del mandato permite a los votantes retirar a alcaldes y gobernadores por incumplir su programa. Tema: participación ciudadana.'},
+{a:'sc',q:'Una empresa quiere explotar minerales en el territorio de una comunidad indígena. Según la ley colombiana, antes de iniciar debe',o:['pedir permiso solo al alcalde.','realizar una consulta previa con la comunidad.','pagar un impuesto adicional al departamento.','esperar una sentencia de la Corte Suprema.'],k:1,e:'La consulta previa es un derecho fundamental de los pueblos étnicos ante proyectos que los afecten. Tema: diversidad y derechos colectivos.'},
+{a:'sc',q:'En una vereda, los arroceros necesitan agua del río para sus cultivos y el acueducto del pueblo necesita la misma agua para el consumo humano. ¿Qué propuesta tiene en cuenta los intereses de ambos grupos?',o:['Dar toda el agua al acueducto porque el consumo humano es lo único importante.','Dar toda el agua a los arroceros porque generan empleo.','Acordar turnos y cantidades priorizando el consumo humano, con apoyo técnico para riego eficiente.','Dejar que cada grupo tome el agua que pueda.'],k:2,e:'Las preguntas de multiperspectivismo premian la opción que reconoce a todos los actores y busca acuerdos, sin desconocer que el consumo humano tiene prioridad legal. Tema: análisis de perspectivas.'},
+{a:'sc',q:'Si la demanda de arroz aumenta mucho y la cantidad producida se mantiene igual, lo más probable es que el precio',o:['baje.','suba.','no cambie.','lo fije la Registraduría.'],k:1,e:'Con más compradores y la misma oferta, el bien escasea y el precio tiende a subir. Tema: oferta y demanda.'},
+{a:'sc',q:'Entre 1958 y 1974 los partidos Liberal y Conservador se alternaron la presidencia y se repartieron los cargos públicos. Una consecuencia de este acuerdo fue',o:['la llegada al poder de muchos partidos nuevos.','la exclusión de otras fuerzas políticas, que alimentó el surgimiento de guerrillas.','la creación de la Constitución de 1991 de inmediato.','el fin de toda violencia política en el país.'],k:1,e:'El Frente Nacional redujo la violencia entre los dos partidos, pero cerró espacios a otros grupos; varios movimientos armados surgieron en esos años. Tema: historia de Colombia en el siglo XX.'},
+{a:'sc',q:'La deforestación en la Amazonía colombiana avanza para crear potreros. Además de la pérdida de bosque, ¿qué efecto en cadena puede producir?',o:['Más lluvias en todo el país y fin de las sequías.','Cambios en el ciclo del agua, pérdida de especies y conflictos por la tierra.','Disminución automática del precio de la carne en las ciudades.','Ningún efecto fuera de la región.'],k:1,e:'Las preguntas de pensamiento sistémico piden ver cómo un problema afecta lo ambiental, lo económico y lo social a la vez. Tema: pensamiento sistémico.'},
+{a:'sc',q:'El manual de convivencia de un colegio prohíbe a los estudiantes llevar el cabello largo. Según la jurisprudencia de la Corte Constitucional, esta norma puede vulnerar el derecho',o:['a la propiedad privada.','al libre desarrollo de la personalidad.','al voto.','a la seguridad social.'],k:1,e:'La Corte ha dicho varias veces que los manuales no pueden imponer la apariencia personal, porque eso afecta el libre desarrollo de la personalidad. Tema: derechos en la vida escolar.'},
+{a:'sc',q:'Un candidato dice en un debate: "mi rival no puede hablar de educación porque nunca terminó la universidad". Este argumento',o:['es válido, porque solo los profesionales opinan de educación.','evalúa las propuestas del rival con datos.','ataca a la persona en lugar de discutir sus propuestas.','demuestra que las propuestas del rival son malas.'],k:2,e:'Desacreditar a quien habla en vez de lo que dice es un argumento ad hominem. Tema: evaluar discursos y posturas.'},
+
+{a:'cn',q:'En la fotosíntesis las plantas usan luz, agua y dióxido de carbono. ¿Qué producen?',o:['Dióxido de carbono y agua','Glucosa y oxígeno','Proteínas y nitrógeno','Solo energía térmica'],k:1,e:'6CO₂ + 6H₂O + luz → C₆H₁₂O₆ (glucosa) + 6O₂. Tema: fotosíntesis.'},
+{a:'cn',q:'Dos plantas heterocigotas (Aa) para el color de flor se cruzan. Si "a" es recesivo, ¿qué porcentaje de la descendencia mostrará el rasgo recesivo?',o:['0 %','25 %','50 %','75 %'],k:1,e:'Aa × Aa da AA, Aa, Aa y aa: solo aa (1 de 4) muestra el rasgo recesivo. Tema: genética mendeliana.'},
+{a:'cn',q:'Desde la misma altura se dejan caer una pelota de 1 kg y otra de 2 kg, sin resistencia del aire. ¿Qué sucede?',o:['La de 2 kg llega primero.','La de 1 kg llega primero.','Llegan al mismo tiempo.','La de 2 kg cae con el doble de aceleración.'],k:2,e:'En caída libre la aceleración es la gravedad (≈ 9,8 m/s²) para cualquier masa. Tema: caída libre.'},
+{a:'cn',q:'Un bus recorre 120 km en 1,5 horas. ¿Cuál es su rapidez media?',o:['180 km/h','60 km/h','80 km/h','90 km/h'],k:2,e:'Rapidez = distancia ÷ tiempo = 120 ÷ 1,5 = 80 km/h. Tema: cinemática.'},
+{a:'cn',q:'Una solución tiene pH 3. Se puede afirmar que es',o:['básica','neutra','ácida','salina neutra'],k:2,e:'pH menor que 7 es ácido, 7 es neutro y mayor que 7 es básico. Tema: ácidos y bases.'},
+{a:'cn',q:'Se tiene una mezcla de arena y sal. ¿Cuál procedimiento permite recuperar ambas por separado?',o:['Filtrar la mezcla seca.','Disolver en agua, filtrar la arena y evaporar el agua para obtener la sal.','Usar un imán.','Calentar la mezcla seca hasta que la arena se derrita.'],k:1,e:'La sal se disuelve y la arena no: el filtro retiene la arena y al evaporar queda la sal. Tema: separación de mezclas.'},
+{a:'cn',q:'Una estudiante pone plantas iguales bajo 4, 8 y 12 horas de luz al día, con la misma agua y tierra, y mide su crecimiento. ¿Cuál es la variable independiente?',o:['El crecimiento de las plantas','Las horas de luz','La cantidad de agua','El tipo de tierra'],k:1,e:'La variable independiente es la que el investigador cambia a propósito; el crecimiento es la dependiente y el agua y la tierra son controles. Tema: indagación y diseño experimental.'},
+{a:'cn',q:'En un ecosistema: pasto → conejos → zorros. Si se eliminan los zorros, lo más probable a mediano plazo es que',o:['los conejos disminuyan y el pasto aumente.','los conejos aumenten y el pasto disminuya.','nada cambie.','el pasto y los conejos aumenten sin límite.'],k:1,e:'Sin depredador los conejos se multiplican y consumen más pasto. Tema: relaciones tróficas.'},
+{a:'cn',q:'En un recipiente cerrado reaccionan 10 g de una sustancia A con 5 g de una sustancia B y no sobra ningún reactivo. ¿Cuál es la masa de los productos?',o:['5 g','10 g','15 g','50 g'],k:2,e:'Ley de conservación de la masa: la masa de los productos es igual a la de los reactivos (10 + 5 = 15 g). Tema: reacciones químicas.'},
+{a:'cn',q:'Tres bombillos están conectados en serie a una batería. Si uno se funde, ¿qué pasa con los otros dos?',o:['Brillan más.','Siguen igual.','Se apagan.','Solo se apaga el siguiente.'],k:2,e:'En serie hay un solo camino para la corriente: si se interrumpe en un punto, todo el circuito se abre. Tema: circuitos eléctricos.'},
+
+{a:'in',q:'Where can you see this notice?\n"Please keep your dog on a leash."',o:['In a park','In a bank','In a classroom','In a pharmacy'],k:0,e:'A "leash" is the rope for walking a dog; the notice belongs in a park. Part 1: signs and notices.'},
+{a:'in',q:'Which word matches the description?\n"You use them to cut paper."',o:['Glue','Scissors','Ruler','Eraser'],k:1,e:'Scissors (tijeras) cut paper. Part 2: vocabulary definitions.'},
+{a:'in',q:'Choose the best reply.\n"Can I borrow your pen?"',o:['Yes, I can.','Sure, here you are.','No, it is a pen.','I like pens.'],k:1,e:'"Sure, here you are" is the natural reply when you lend something. Part 3: short dialogues.'},
+{a:'in',q:'Choose the best reply.\n"How long have you lived in Ibagué?"',o:['Since three years.','In 2015.','For three years.','Three years ago I live.'],k:2,e:'"How long" with present perfect takes "for + period" or "since + point in time". Part 3: dialogues.'},
+{a:'in',q:'Complete: "My sister ___ to school by bus every day."',o:['go','goes','going','gone'],k:1,e:'Present simple, third person singular (she): goes. Part 4: grammar in context.'},
+{a:'in',q:'Complete: "Yesterday we ___ a great movie."',o:['watch','watches','watched','are watching'],k:2,e:'"Yesterday" asks for simple past: watched. Part 4: verb tenses.'},
+{a:'in',q:'Complete: "This is the ___ book I have ever read."',o:['good','better','best','most good'],k:2,e:'Superlative of "good" is "the best". Part 4: comparatives and superlatives.'},
+{a:'in',q:'Complete: "If it rains tomorrow, we ___ at home."',o:['stay','will stay','stayed','would stayed'],k:1,e:'First conditional: if + present, will + verb. Part 5: grammar.'},
+{a:'in',c:T3,q:'What does Maria do after work?',o:['She goes back to the hospital.','She exercises.','She sleeps.','She works on Sundays.'],k:1,e:'"She goes to the gym" means she exercises. Part 6: reading comprehension.'},
+{a:'in',c:T3,q:'Which statement is TRUE according to the text?',o:['Maria hates her job.','Maria never works on weekends.','Maria finds her job meaningful, even if it is demanding.','Maria works at night.'],k:2,e:'She likes it "because she can help people, although the hours are long". Part 7: inference.'}
+];
+const N=Q.length,L='ICFES',$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ans=Array(N).fill(-1),i=0,name='Juan José';
+const save=()=>{try{localStorage.setItem('dx-s11',JSON.stringify({ans,i,name}))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem('dx-s11'))}catch(e){return null}};
+
+// cuenta regresiva y hoja decorativa
+const now=new Date(),ex=new Date(2027,3,18),days=Math.max(0,Math.ceil((ex-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5));
+$('dias').textContent=days+' días';
+$('sheet').innerHTML=Array.from({length:20},(_,r)=>'<div>'+[0,1,2,3].map(c=>`<i class="${(r*7+3)%4===c&&r<13?'f':''}"></i>`).join('')+'</div>').join('');
+
+const st=load();
+if(st&&st.ans&&st.ans.length===N&&st.ans.some(x=>x>=0)){$('resume').classList.remove('hide');if(st.name)$('nombre').value=st.name}
+
+function show(s){['intro','quiz','res'].forEach(x=>$(x).classList.toggle('hide',x!==s));window.scrollTo(0,0)}
+function render(){
+  const q=Q[i];
+  $('area').textContent=AREAS[q.a];$('num').textContent=`Pregunta ${i+1} de ${N}`;
+  $('prog').innerHTML=Q.map((_,j)=>`<span class="${j===i?'c':ans[j]>=0?'d':''}"></span>`).join('');
+  $('ctx').classList.toggle('hide',!q.c);$('ctx').textContent=q.c||'';
+  $('qt').textContent=q.q;$('qt').style.whiteSpace='pre-line';
+  $('opts').innerHTML=q.o.map((o,j)=>`<button class="opt${ans[i]===j?' sel':''}" data-j="${j}" aria-pressed="${ans[i]===j}"><span class="bb">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`).join('');
+  $('prev').disabled=i===0;
+  $('next').textContent=i===N-1?'Ver resultados':'Siguiente';
+  $('next').disabled=ans[i]<0;
+}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;ans[i]=+b.dataset.j;save();render()});
+$('next').addEventListener('click',()=>{if(ans[i]<0)return;if(i<N-1){i++;save();render();window.scrollTo(0,0)}else results()});
+$('prev').addEventListener('click',()=>{if(i>0){i--;render()}});
+document.addEventListener('keydown',e=>{if($('quiz').classList.contains('hide'))return;const k='abcd'.indexOf(e.key.toLowerCase());if(k>=0){ans[i]=k;save();render()}if(e.key==='ArrowRight'||e.key==='Enter')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+$('start').addEventListener('click',()=>{name=$('nombre').value.trim()||'Estudiante';ans=Array(N).fill(-1);i=0;save();show('quiz');render()});
+$('resume').addEventListener('click',()=>{ans=st.ans;i=Math.min(st.i||0,N-1);name=$('nombre').value.trim()||st.name||'Estudiante';const first=ans.indexOf(-1);if(first<0)return results();i=first;show('quiz');render()});
+$('again').addEventListener('click',()=>{ans=Array(N).fill(-1);i=0;save();show('intro')});
+
+const LV={lc:[35,50,65],ma:[35,50,70],sc:[40,55,70],cn:[40,55,69],in:[36,57,70]};
+const lvl=(a,s)=>{const t=LV[a];if(a==='in')return s<=t[0]?'A−':s<=t[1]?'A1':s<=t[2]?'A2':'B1 o más';return 'Nivel '+(s<=t[0]?1:s<=t[1]?2:s<=t[2]?3:4)};
+const TIPS={lc:'leer a diario un texto de opinión y responder: tesis, argumentos, supuestos y conectores; practicar falacias y textos con tablas',ma:'repasar porcentajes, proporciones, funciones lineales, áreas, Pitágoras, estadística y probabilidad con problemas de contexto',sc:'estudiar la Constitución de 1991 (derechos, mecanismos, ramas del poder), historia de Colombia del siglo XX y preguntas de perspectivas',cn:'repasar genética, ecología, fotosíntesis, cinemática, circuitos, pH, mezclas y diseño experimental',in:'practicar tiempos verbales, condicionales y comparativos, y leer textos cortos en inglés con preguntas'};
+
+function results(){
+  const sc={};let tot=0,wt=0,txt=[];
+  Object.keys(AREAS).forEach(a=>{const qs=Q.map((q,j)=>[q,j]).filter(([q])=>q.a===a);const ok=qs.filter(([q,j])=>ans[j]===q.k).length;sc[a]={ok,n:qs.length,s:Math.round(ok/qs.length*100)};tot+=sc[a].s*W[a];wt+=W[a]});
+  const g=Math.round(tot/wt*5);save();
+  $('rname').textContent='Resultado de '+name;$('glob').textContent=g;
+  $('rows').innerHTML=Object.keys(AREAS).map(a=>{const s=sc[a].s,c=s<50?'lo':s<70?'mid':'';return `<div class="row"><div class="lab"><b>${AREAS[a]}<span class="pill">${lvl(a,s)}</span></b><span>${sc[a].ok}/${sc[a].n} · ${s}</span></div><div class="track"><i class="${c}" style="width:${Math.max(s,2)}%"></i></div></div>`}).join('');
+  const ord=Object.keys(AREAS).sort((x,y)=>sc[x].s-sc[y].s),weak=ord.filter(a=>sc[a].s<70).slice(0,2),strong=ord.slice().reverse().filter(a=>sc[a].s>=70);
+  const v=g>=350?'Vas muy bien encaminado':g>=280?'Buena base, con margen claro para subir':g>=220?'Hay trabajo por hacer, y hay tiempo':'Toca empezar ya, con un plan firme';
+  $('verdict').textContent=v;
+  $('vtext').textContent=(strong.length?`Fortalezas: ${strong.map(a=>AREAS[a].toLowerCase()).join(', ')}. `:'')+(weak.length?`Prioridad: ${weak.map(a=>AREAS[a].toLowerCase()).join(' y ')}. Las áreas con peso 3 (todas menos inglés) son las que más mueven el global.`:'Todas las áreas están en 70 o más: el reto ahora es sostenerlo con simulacros completos.');
+  const p1=weak[0]||ord[0],p2=weak[1]||ord[1];
+  $('plintro').textContent=`Con ${days} días por delante, unas 2 horas diarias de lunes a viernes y un bloque de práctica el sábado alcanzan. Prioridad: ${AREAS[p1].toLowerCase()} y ${AREAS[p2].toLowerCase()}.`;
+  const P=[
+    ['1. Bases','14 dic – 10 ene',`Repasar teoría de ${AREAS[p1].toLowerCase()}: ${TIPS[p1]}. 30 minutos diarios de lectura crítica.`],
+    ['2. Refuerzo','11 ene – 14 feb',`${AREAS[p2]}: ${TIPS[p2]}. Alternar con las demás áreas un día cada una. Confirmar con el colegio la inscripción antes del 29 de enero.`],
+    ['3. Práctica tipo Icfes','15 feb – 21 mar','Preguntas por área con cronómetro (unos 2 minutos por pregunta). Un simulacro completo cada dos sábados y anotar cada error en un cuaderno con el tema.'],
+    ['4. Simulacros','22 mar – 11 abr','Simulacro completo cada sábado en dos sesiones de 4 horas, como el examen real. Repetir este diagnóstico para medir el avance.'],
+    ['5. Cierre','12 – 17 abr','Solo repasar el cuaderno de errores y fórmulas clave. Dormir bien, revisar la citación y el sitio del examen.']
+  ];
+  $('plan').innerHTML=P.map(r=>`<tr><td><b>${r[0]}</b></td><td style="white-space:nowrap">${r[1]}</td><td>${esc(r[2])}</td></tr>`).join('');
+  $('rev').innerHTML=Q.map((q,j)=>{const ok=ans[j]===q.k;return `<div class="rev"><span class="tag ${ok?'ok':'bad'}">${j+1}. ${AREAS[q.a]} · ${ok?'Correcta':'Incorrecta'}</span><p style="margin:.3em 0;white-space:pre-line">${esc(q.q)}</p><p class="sm" style="margin:.2em 0">${ok?'':`Marcaste ${'ABCD'[ans[j]]??'—'}. `}Respuesta: <b>${'ABCD'[q.k]}. ${esc(q.o[q.k])}</b></p><p class="sm mut" style="margin:.2em 0">${esc(q.e)}</p></div>`}).join('');
+  txt=[`Diagnóstico Saber 11 – ${name}`,`Global estimado: ${g}/500`,...Object.keys(AREAS).map(a=>`${AREAS[a]}: ${sc[a].s}/100 (${sc[a].ok}/${sc[a].n}, ${lvl(a,sc[a].s)})`),`Prioridad: ${AREAS[p1]} y ${AREAS[p2]}`];
+  const msg=txt.join('\n');
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
+  $('copy').onclick=()=>{navigator.clipboard.writeText(msg).then(()=>$('copied').textContent='Resultado copiado.').catch(()=>$('copied').textContent='No se pudo copiar; usa el botón de WhatsApp.')};
+  show('res');
+}
+}
+</script>
+</body>
+</html>
