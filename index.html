@@ -102,6 +102,25 @@ input,select{min-height:48px;padding:0 12px;border-radius:10px;border:1.5px soli
 </main>
 
 <style>
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.check input{min-height:0;width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--pen)}
+.err{color:var(--bad);font-size:14px;margin:0}
+</style>
+<main class="wrap hidden" id="contact">
+  <p class="muted small" style="margin:0 0 8px">Último paso</p>
+  <h2>Tu resultado está listo<span class="dot">.</span></h2>
+  <p>Déjanos tu WhatsApp para enviarte tu plan de estudio según tus resultados. Lo verás en pantalla al continuar.</p>
+  <form id="fc" novalidate>
+    <label>Tu WhatsApp<input id="wanum" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="300 123 4567" required></label>
+    <label>Tu correo <span class="muted small" style="font-weight:400">(opcional)</span><input id="correo" type="email" autocomplete="email" maxlength="150"></label>
+    <label class="check"><input type="checkbox" id="okdatos"><span>Autorizo a Elegible a tratar mis datos para enviarme mi resultado y mi plan de estudio, según la Ley 1581 de 2012. Puedo pedir que los borren en cualquier momento escribiendo al WhatsApp 300 134 8259.</span></label>
+    <label class="check"><input type="checkbox" id="okwa"><span>Quiero recibir por WhatsApp recordatorios y novedades del concurso.</span></label>
+    <p class="err hidden" id="cerr" role="alert"></p>
+    <button class="btn" type="submit">Ver mi resultado</button>
+  </form>
+</main>
+
+<style>
 .score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0}
 .score b{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:clamp(64px,14vw,104px);line-height:1;color:var(--pen)}
 .meter{position:relative;height:14px;border-radius:99px;background:var(--line);margin:36px 0 30px}
@@ -235,9 +254,23 @@ $("opts").innerHTML=q[2].map((o,k)=>'<button type="button" class="opt" data-k="'
 [...$("opts").children].forEach((b,k)=>{b.querySelector("div").textContent=q[2][k];b.addEventListener("click",()=>{ans[i]=k;draw()})});
 $("prev").style.visibility=i?"visible":"hidden";$("next").disabled=ans[i]===null;$("next").textContent=i===Q.length-1?"Ver mi resultado":"Siguiente";sheet($("sheet1"),"quiz")}
 $("prev").addEventListener("click",()=>{if(i>0){i--;draw()}});
-$("next").addEventListener("click",()=>{if(ans[i]===null)return;if(i<Q.length-1){i++;draw();window.scrollTo(0,0)}else result()});
-function result(){clearInterval(tick);dur=Math.floor((Date.now()-t0)/1000);const per=[0,0,0,0,0],tot=[0,0,0,0,0];Q.forEach(q=>tot[q[0]]++);let ok=0;Q.forEach((q,k)=>{if(ans[k]===q[3]){ok++;per[q[0]]++}});const sc=Math.round(ok/Q.length*100);
-$("quiz").classList.add("hidden");$("res").classList.remove("hidden");$("offer").classList.remove("hidden");
+$("next").addEventListener("click",()=>{if(ans[i]===null)return;if(i<Q.length-1){i++;draw();window.scrollTo(0,0)}else{clearInterval(tick);dur=Math.floor((Date.now()-t0)/1000);$("quiz").classList.add("hidden");$("contact").classList.remove("hidden");try{const s=JSON.parse(localStorage.getItem("elegible-diag")||"null");if(s){$("wanum").value=s.wa||"";$("correo").value=s.correo||""}}catch(e){}window.scrollTo(0,0)}});
+const SB_URL="https://wveuoziiscxvokplnvjk.supabase.co",SB_KEY="sb_publishable_h0h6-uE_0Z7mJTQfRugBcQ_FrS2HkIf";
+let wanum="",correo="",okwa=false;
+["wanum","correo","okdatos"].forEach(id=>$(id).addEventListener("input",()=>$("cerr").classList.add("hidden")));
+$("fc").addEventListener("submit",e=>{e.preventDefault();const w=$("wanum").value.replace(/\D/g,""),c=$("correo").value.trim();let m="";
+if(!/^3\d{9}$/.test(w))m="Escribe tu número de celular de 10 dígitos, sin +57 (ej. 3001234567).";else if(c&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c))m="Revisa tu correo o déjalo vacío.";else if(!$("okdatos").checked)m="Para continuar, autoriza el tratamiento de tus datos.";
+if(m){$("cerr").textContent=m;$("cerr").classList.remove("hidden");return}
+wanum=w;correo=c;okwa=$("okwa").checked;try{localStorage.setItem("elegible-diag",JSON.stringify({nombre,cargo,conv,wa:w,correo:c}))}catch(e){}
+$("contact").classList.add("hidden");result()});
+function guardar(sc,per,tot,CORTO){try{const qs=new URLSearchParams(location.search),eje={};CORTO.forEach((a,k)=>eje[a]=Math.round(per[k]/tot[k]*100));
+const fila={convocatoria_id:"procuraduria",nombre:nombre,whatsapp:"57"+wanum,correo:correo||null,acepta_datos:true,acepta_whatsapp:okwa,
+puntaje_total:sc,puntaje_por_eje:eje,
+respuestas:{cargo:cargo,numero_convocatoria:conv||null,tiempo_segundos:dur,items:Q.map((q,k)=>({area:CORTO[q[0]],pregunta:q[1].slice(0,140),elegida:ans[k]===null?null:q[2][ans[k]],ok:ans[k]===q[3]}))},
+utm:{src:src||null,utm_source:qs.get("utm_source"),utm_medium:qs.get("utm_medium"),utm_campaign:qs.get("utm_campaign"),referrer:document.referrer||null}};
+fetch(SB_URL+"/rest/v1/diagnosticos",{method:"POST",keepalive:true,headers:{"apikey":SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(fila)}).then(r=>{if(!r.ok)r.text().then(t=>console.warn("Elegible: no se guardó el diagnóstico",r.status,t))}).catch(err=>console.warn("Elegible: sin conexión al guardar",err))}catch(err){console.warn(err)}}
+function result(){const per=[0,0,0,0,0],tot=[0,0,0,0,0];Q.forEach(q=>tot[q[0]]++);let ok=0;Q.forEach((q,k)=>{if(ans[k]===q[3]){ok++;per[q[0]]++}});const sc=Math.round(ok/Q.length*100);
+$("res").classList.remove("hidden");$("offer").classList.remove("hidden");
 const zona=sc>=85?"competitiva":sc>=65?"pasa el corte":"por debajo del corte";
 $("rtitle").textContent=sc>=85?nombre+", estás en zona competitiva. Ahora el reto es el núcleo específico de tu cargo.":sc>=65?nombre+", pasarías el corte, pero todavía no estás en zona competitiva.":nombre+", hoy no alcanzarías el 65 eliminatorio. Todavía hay tiempo para cerrarlo.";
 $("rscore").textContent=sc;$("rtime").textContent="Tiempo: "+fmt(dur);$("rbar").style.width=sc+"%";sheet($("sheet2"),"res");
@@ -255,6 +288,7 @@ const fuente=" [fuente: "+(src||"directo")+"]";
 const msg="Hola Elegible, soy "+nombre+". Hice el diagnóstico Procuraduría. "+datos+" Quiero mi plan de estudio."+fuente;
 $("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
 $("wa2").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Elegible, soy "+nombre+". Quiero el plan Procuraduría con precio fundador de COP 99.000. "+datos+fuente);
+guardar(sc,per,tot,CORTO);
 window.scrollTo(0,0)}
 }
 </script>
