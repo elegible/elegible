@@ -237,7 +237,7 @@ const Q=[
 [4,"Caso: un particular contratado para administrar recursos públicos de un convenio comete una irregularidad. ¿Qué responsabilidades puede tener?",["Disciplinaria como particular, además de la fiscal y la penal si hay lugar","Disciplinaria, por ser un particular que administra recursos públicos","Fiscal, ante la Contraloría, por el manejo de los recursos públicos","Solo contractual, porque no tiene la calidad de servidor público"],0,"El Código General Disciplinario incluye a particulares que administran recursos públicos."]
 ];
 function mix(a){for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a}
-Q.forEach(q=>{const ok=q[2][q[3]];q[2]=mix(q[2].slice());q[3]=q[2].indexOf(ok)});
+Q.forEach((q,k)=>{q[5]=k;q[6]=q[2].slice();const ok=q[2][q[3]];q[2]=mix(q[2].slice());q[3]=q[2].indexOf(ok)});
 mix(Q);
 const WA="573001348259";
 let i=0,ans=Array(Q.length).fill(null),nombre="",cargo="",conv="",src="",t0=0,tick=null,dur=0;
@@ -256,14 +256,14 @@ $("prev").style.visibility=i?"visible":"hidden";$("next").disabled=ans[i]===null
 $("prev").addEventListener("click",()=>{if(i>0){i--;draw()}});
 $("next").addEventListener("click",()=>{if(ans[i]===null)return;if(i<Q.length-1){i++;draw();window.scrollTo(0,0)}else{clearInterval(tick);dur=Math.floor((Date.now()-t0)/1000);$("quiz").classList.add("hidden");$("contact").classList.remove("hidden");try{const s=JSON.parse(localStorage.getItem("elegible-diag")||"null");if(s){$("wanum").value=s.wa||"";$("correo").value=s.correo||""}}catch(e){}window.scrollTo(0,0)}});
 const SB_URL="https://wveuoziiscxvokplnvjk.supabase.co",SB_KEY="sb_publishable_h0h6-uE_0Z7mJTQfRugBcQ_FrS2HkIf";
-let wanum="",correo="",okwa=false;
+let wanum="",correo="",okwa=false,revision=false,guardado=false;
 ["wanum","correo","okdatos"].forEach(id=>$(id).addEventListener("input",()=>$("cerr").classList.add("hidden")));
 $("fc").addEventListener("submit",e=>{e.preventDefault();const w=$("wanum").value.replace(/\D/g,""),c=$("correo").value.trim();let m="";
 if(!/^3\d{9}$/.test(w))m="Escribe tu número de celular de 10 dígitos, sin +57 (ej. 3001234567).";else if(c&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c))m="Revisa tu correo o déjalo vacío.";else if(!$("okdatos").checked)m="Para continuar, autoriza el tratamiento de tus datos.";
 if(m){$("cerr").textContent=m;$("cerr").classList.remove("hidden");return}
 wanum=w;correo=c;okwa=$("okwa").checked;try{localStorage.setItem("elegible-diag",JSON.stringify({nombre,cargo,conv,wa:w,correo:c}))}catch(e){}
 $("contact").classList.add("hidden");result()});
-function guardar(sc,per,tot,CORTO){try{const qs=new URLSearchParams(location.search),eje={};CORTO.forEach((a,k)=>eje[a]=Math.round(per[k]/tot[k]*100));
+function guardar(sc,per,tot,CORTO){if(revision||guardado)return;guardado=true;try{const qs=new URLSearchParams(location.search),eje={};CORTO.forEach((a,k)=>eje[a]=Math.round(per[k]/tot[k]*100));
 const fila={convocatoria_id:"procuraduria",nombre:nombre,whatsapp:"57"+wanum,correo:correo||null,acepta_datos:true,acepta_whatsapp:okwa,
 puntaje_total:sc,puntaje_por_eje:eje,
 respuestas:{cargo:cargo,numero_convocatoria:conv||null,tiempo_segundos:dur,items:Q.map((q,k)=>({area:CORTO[q[0]],pregunta:q[1].slice(0,140),elegida:ans[k]===null?null:q[2][ans[k]],ok:ans[k]===q[3]}))},
@@ -285,11 +285,15 @@ const CORTO=["Constitución","Disciplinario","Función pública","Comportamental
 const desglose=CORTO.map((a,k)=>a+" "+per[k]+"/"+tot[k]).join(", ");
 const datos="Cargo: "+cargo+(conv?" (convocatoria "+conv+"-2026)":"")+". Puntaje: "+sc+"/100 (zona: "+zona+"). Tiempo: "+fmt(dur)+". "+desglose+". Área a reforzar: "+CORTO[low]+".";
 const fuente=" [fuente: "+(src||"directo")+"]";
-const msg="Hola Elegible, soy "+nombre+". Hice el diagnóstico Procuraduría. "+datos+" Quiero mi plan de estudio."+fuente;
+const cod=[];Q.forEach((q,k)=>{cod[q[5]]=ans[k]===null?"x":String(q[6].indexOf(q[2][ans[k]]))});
+const enlace=location.origin+location.pathname+"?r="+cod.join("")+"&n="+encodeURIComponent(nombre)+"&c="+encodeURIComponent(cargo)+"&t="+dur;
+const msg="Hola Elegible, soy "+nombre+". Hice el diagnóstico Procuraduría. "+datos+" Quiero mi plan de estudio."+fuente+"\n\nMis respuestas: "+enlace;
 $("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
 $("wa2").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Elegible, soy "+nombre+". Quiero el plan Procuraduría con precio fundador de COP 99.000. "+datos+fuente);
 guardar(sc,per,tot,CORTO);
+if(revision){document.querySelector("#res details").open=true}
 window.scrollTo(0,0)}
+(function(){try{const p=new URLSearchParams(location.search),r=p.get("r");if(!r||r.length!==Q.length||!/^[0-3x]+$/.test(r))return;revision=true;nombre=(p.get("n")||"Aspirante").slice(0,40);dur=parseInt(p.get("t"),10)||0;cargo=(p.get("c")||"").slice(0,80);Q.forEach((q,k)=>{const ch=r[q[5]];ans[k]=ch==="x"?null:q[2].indexOf(q[6][+ch])});$("start").parentElement.classList.add("hidden");result()}catch(e){console.warn(e)}})();
 }
 </script>
 </body>
