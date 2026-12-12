@@ -274,16 +274,20 @@ let SES="";try{SES=localStorage.getItem("elegible-sesion")||"";if(!SES){SES=Date
 function evento(tipo,x){x=x||{};try{fetch(SB_URL+"/rest/v1/eventos",{method:"POST",keepalive:true,headers:{"apikey":SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({sesion:SES,tipo:tipo,cargo:cargo||null,src:src||null,pregunta:x.pregunta==null?null:x.pregunta,puntaje:x.puntaje==null?null:x.puntaje})}).catch(()=>{})}catch(e){}}
 const PROG="elegible-progreso",hitos={};
 function saveProg(){try{const a={};Q.forEach((q,k)=>{if(ans[k]!==null)a[q[5]]=q[6].indexOf(q[2][ans[k]])});localStorage.setItem(PROG,JSON.stringify({a:a,o:Q.map(q=>q[5]),el:Math.floor((Date.now()-t0)/1000),nombre:nombre,cargo:cargo,conv:conv,d:datosOk,ts:Date.now()}))}catch(e){}}
-function checkpoint(){clearInterval(tick);pausa=Math.floor((Date.now()-t0)/1000);let ok=0;for(let k=0;k<QUICK;k++)if(ans[k]===Q[k][3])ok++;const sc=Math.round(ok/QUICK*100);
+function checkpoint(){clearInterval(tick);pausa=Math.floor((Date.now()-t0)/1000);let ok=0;const qa=[0,0,0,0],qt=[0,0,0,0];for(let k=0;k<QUICK;k++){qt[Q[k][0]]++;if(ans[k]===Q[k][3]){ok++;qa[Q[k][0]]++}}const sc=Math.round(ok/QUICK*100);
+const QN=["Constitución","Disciplinario","Función pública","Comportamental"];let ql=0;for(let a=1;a<4;a++)if(qt[a]&&qa[a]/qt[a]<qa[ql]/qt[ql])ql=a;
+const qdes=QN.map((n,a)=>n+" "+qa[a]+"/"+qt[a]).join(", ");
 $("ctitle").textContent=sc>=85?"Vas muy bien: estás por encima del corte.":sc>=65?"Pasarías el corte, pero con poco margen.":"Hoy no alcanzarías el 65 eliminatorio.";
 $("cscore").textContent=sc;$("cnote").textContent="Acertaste "+ok+" de "+QUICK+". Es un puntaje inicial: con las 48 preguntas sabrás con precisión tu área más débil y tu zona real.";
-$("waq").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Elegible, hice la versión rápida del diagnóstico Procuraduría (12 preguntas). Mi puntaje inicial: "+sc+"/100. Quiero saber cómo prepararme. [fuente: "+(src||"directo")+"]");
+waqMsg=c=>"Hola Elegible, hice la versión rápida del diagnóstico Procuraduría (12 preguntas)."+(c?" Cargo: "+c+".":"")+" Mi puntaje inicial: "+sc+"/100. "+qdes+". Área a reforzar: "+QN[ql]+". Quiero saber cómo prepararme. [fuente: "+(src||"directo")+"]";
+$("waq").href="https://wa.me/"+WA+"?text="+encodeURIComponent(waqMsg($("cargo").value));
 $("start").parentElement.classList.add("hidden");$("quiz").classList.add("hidden");$("check").classList.remove("hidden");evento("checkpoint",{puntaje:sc});window.scrollTo(0,0)}
 function clearProg(){try{localStorage.removeItem(PROG)}catch(e){}}
 function arrancar(){$("start").parentElement.classList.add("hidden");$("quiz").classList.remove("hidden");const upd=()=>{$("timer").textContent="⏱ "+clock(Math.floor((Date.now()-t0)/1000))};upd();tick=setInterval(upd,1000);draw();window.scrollTo(0,0)}
 $("f").addEventListener("submit",e=>{e.preventDefault();nombre=$("nombre").value.trim();cargo=$("cargo").value;conv=$("conv").value.replace(/\D/g,"");if(!nombre||!cargo)return;try{localStorage.setItem("elegible-diag",JSON.stringify({nombre,cargo,conv}))}catch(e){}datosOk=true;$("check").classList.add("hidden");i=Math.max(i,QUICK);t0=Date.now()-pausa*1000;saveProg();evento("datos");arrancar()});
 $("go").addEventListener("click",()=>{clearProg();ans=Array(Q.length).fill(null);i=0;datosOk=false;t0=Date.now();evento("inicio");arrancar()});
-$("waq").addEventListener("click",()=>evento("wa_rapido"));
+let waqMsg=c=>"";
+$("waq").addEventListener("click",()=>{$("waq").href="https://wa.me/"+WA+"?text="+encodeURIComponent(waqMsg($("cargo").value));evento("wa_rapido")});
 let prog=null;try{prog=JSON.parse(localStorage.getItem(PROG)||"null")}catch(e){}
 if(prog&&prog.a){const n=Object.keys(prog.a).length;if(n>0&&n<Q.length&&Date.now()-prog.ts<14*864e5){$("resumetxt").textContent=(prog.nombre?prog.nombre+", llevas ":"Llevas ")+(!prog.d&&n<QUICK?n+" de "+QUICK+" preguntas de la versión rápida.":n+" de "+Q.length+" preguntas respondidas.")+" Puedes seguir donde ibas.";$("resume").classList.remove("hidden")}}
 $("resumego").addEventListener("click",()=>{nombre=prog.nombre||"";cargo=prog.cargo||"";conv=prog.conv||"";if(Array.isArray(prog.o)&&prog.o.length===Q.length){const pos={};prog.o.forEach((id,n)=>pos[id]=n);Q.sort((x,y)=>pos[x[5]]-pos[y[5]])}Q.forEach((q,k)=>{const v=prog.a[q[5]];if(v!=null)ans[k]=q[2].indexOf(q[6][v])});datosOk=!!prog.d;const f=ans.indexOf(null);i=f<0?Q.length-1:f;t0=Date.now()-(prog.el||0)*1000;evento("reanuda",{pregunta:i+1});if(!datosOk&&i>=QUICK){i=QUICK-1;checkpoint()}else arrancar()});
