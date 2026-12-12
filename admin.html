@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Elegible · Panel de leads</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#f6f2ea;--card:#fffdf8;--ink:#1f2a24;--muted:#6b726c;--pen:#1d5c47;--penbg:#e7f1ec;--line:#e4ddd0;--bad:#a33a2b;--badbg:#fbecea;--ok:#2f7a4f;--sun:#f2b632}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+h1{font-family:Georgia,"Times New Roman",serif;color:var(--pen);font-weight:600;font-size:28px;margin:0 0 4px}
+h1 .dot,.dot{color:var(--sun)}
+h2{font-family:Georgia,serif;font-weight:600;font-size:20px;margin:0 0 12px;color:var(--pen)}
+.muted{color:var(--muted)} .small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+input,button{font:inherit}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+label{display:block;font-weight:600;margin:10px 0 6px}
+.btn{background:var(--pen);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--pen);border:1.5px solid var(--pen)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.row>*{flex:1}
+.row>.btn{flex:0 0 auto}
+.hidden{display:none!important}
+.err{color:var(--bad);font-size:14px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:600}
+tr.click{cursor:pointer} tr.click:hover{background:var(--penbg)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{background:var(--penbg);color:var(--pen);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.chip.low{background:var(--badbg);color:var(--bad)}
+.score{font-family:Georgia,serif;font-size:44px;color:var(--pen);line-height:1}
+.e{border-top:1px solid var(--line);padding:12px 0}
+.e .a{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.e .q{margin:4px 0 8px}
+.e .bad{background:var(--badbg);color:var(--bad);border-radius:8px;padding:6px 10px;margin:4px 0}
+.e .good{background:var(--penbg);color:var(--ok);border-radius:8px;padding:6px 10px;margin:4px 0}
+.e .n{font-size:13px;color:var(--muted);margin-top:4px}
+.funnel td:nth-child(2),.funnel td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--pen);border-radius:4px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>Elegible<span class="dot">.</span> Panel</h1><div class="muted small">Leads del diagnóstico Procuraduría</div></div>
+    <button class="btn ghost hidden" id="salir" type="button">Cerrar sesión</button>
+  </div>
+
+  <section class="card" id="login">
+    <h2>Iniciar sesión</h2>
+    <form id="flogin">
+      <label for="email">Correo</label><input id="email" type="email" autocomplete="username" required>
+      <label for="pass">Contraseña</label><input id="pass" type="password" autocomplete="current-password" required>
+      <div style="margin-top:14px"><button class="btn" type="submit">Entrar</button></div>
+      <div class="err" id="lerr"></div>
+    </form>
+  </section>
+
+  <div id="app" class="hidden">
+    <section class="card">
+      <h2>Buscar un lead</h2>
+      <form id="fbus" class="row">
+        <div><label for="wa">WhatsApp o nombre</label><input id="wa" placeholder="Ej: 3124138901 o Jair" required></div>
+        <button class="btn" type="submit">Ver errores</button>
+      </form>
+      <div class="err" id="berr"></div>
+    </section>
+
+    <section class="card hidden" id="detalle"></section>
+
+    <section class="card">
+      <div class="row" style="align-items:center"><h2 style="margin:0">Últimos diagnósticos</h2><button class="btn ghost" id="recargar" type="button" style="flex:0 0 auto">Actualizar</button></div>
+      <div class="muted small" style="margin:6px 0 10px">Haz clic en una fila para ver sus errores.</div>
+      <div id="recientes" class="muted small">Cargando…</div>
+    </section>
+
+    <section class="card">
+      <h2>Embudo · últimos 7 días</h2>
+      <div class="muted small" style="margin:-6px 0 10px">Personas distintas que llegaron a cada paso.</div>
+      <div id="embudo" class="muted small">Cargando…</div>
+    </section>
+  </div>
+</div>
+
+<script>
+const SB_URL="https://wveuoziiscxvokplnvjk.supabase.co",SB_KEY="sb_publishable_h0h6-uE_0Z7mJTQfRugBcQ_FrS2HkIf";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let sb=null,BANCO=[];
+try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){$("lerr").textContent="No se pudo cargar Supabase. Revisa tu conexión."}
+
+// Banco de preguntas: se lee del diagnóstico publicado para mostrar la respuesta correcta y su nota.
+async function cargarBanco(){try{const h=await (await fetch("./index.html",{cache:"no-store"})).text();const s=h.indexOf("const Q=[");const e=h.indexOf("];",s);if(s<0||e<0)return;BANCO=(new Function("return "+h.slice(s+8,e+1)))()}catch(e){BANCO=[]}}
+function correcta(pregunta){const q=BANCO.find(q=>String(q[1]).slice(0,140)===pregunta);return q?{txt:q[2][q[3]],nota:q[4]}:null}
+
+const fecha=r=>r.created_at||r.creado||r.fecha||r.inserted_at||null;
+const fmtF=f=>{if(!f)return"";const d=new Date(f);return d.toLocaleDateString("es-CO",{day:"2-digit",month:"short"})+" "+d.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"})};
+const resp=r=>{let x=r.respuestas;if(typeof x==="string"){try{x=JSON.parse(x)}catch(e){x={}}}return x||{}};
+const ejes=r=>{let x=r.puntaje_por_eje;if(typeof x==="string"){try{x=JSON.parse(x)}catch(e){x={}}}return x||{}};
+const mins=s=>s==null?"":Math.floor(s/60)+" min "+String(s%60).padStart(2,"0")+" s";
+
+async function sesion(){if(!sb)return;const {data}=await sb.auth.getSession();if(data&&data.session){$("login").classList.add("hidden");$("app").classList.remove("hidden");$("salir").classList.remove("hidden");await cargarBanco();recientes();embudo()}else{$("login").classList.remove("hidden");$("app").classList.add("hidden");$("salir").classList.add("hidden")}}
+
+$("flogin").addEventListener("submit",async e=>{e.preventDefault();$("lerr").textContent="";const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("pass").value});if(error){$("lerr").textContent="No se pudo entrar: revisa el correo y la contraseña.";return}sesion()});
+$("salir").addEventListener("click",async()=>{await sb.auth.signOut();sesion()});
+
+async function traerDiagnosticos(limite){let q=await sb.from("diagnosticos").select("*").order("created_at",{ascending:false}).limit(limite);if(q.error)q=await sb.from("diagnosticos").select("*").limit(limite);if(q.error)throw q.error;const rows=q.data||[];rows.sort((a,b)=>String(fecha(b)||"").localeCompare(String(fecha(a)||"")));return rows}
+
+let CACHE=[];
+async function recientes(){$("recientes").textContent="Cargando…";try{CACHE=await traerDiagnosticos(300);if(!CACHE.length){$("recientes").textContent="Todavía no hay diagnósticos guardados.";return}
+$("recientes").innerHTML='<table><thead><tr><th>Fecha</th><th>Nombre</th><th>WhatsApp</th><th>Cargo</th><th>Puntaje</th><th>Área más baja</th></tr></thead><tbody>'+CACHE.slice(0,40).map((r,k)=>{const ej=ejes(r),ks=Object.keys(ej),low=ks.length?ks.reduce((a,b)=>ej[b]<ej[a]?b:a):"";return '<tr class="click" data-k="'+k+'"><td>'+esc(fmtF(fecha(r)))+'</td><td>'+esc(r.nombre)+'</td><td>'+esc(r.whatsapp)+'</td><td>'+esc((resp(r).cargo||"").split(" · ")[0])+'</td><td><b>'+esc(Math.round(r.puntaje_total))+'</b></td><td>'+esc(low)+'</td></tr>'}).join("")+'</tbody></table>';
+[...$("recientes").querySelectorAll("tr.click")].forEach(tr=>tr.addEventListener("click",()=>mostrar([CACHE[+tr.dataset.k]])))}catch(e){$("recientes").innerHTML='<span class="err">No se pudieron leer los diagnósticos. ¿Ya creaste la regla de lectura para tu usuario? (archivo SQL del panel)</span>'}}
+
+$("fbus").addEventListener("submit",async e=>{e.preventDefault();$("berr").textContent="";const t=$("wa").value.trim();const dig=t.replace(/\D/g,"");try{let q=dig.length>=7?await sb.from("diagnosticos").select("*").ilike("whatsapp","%"+dig.slice(-10)+"%"):await sb.from("diagnosticos").select("*").ilike("nombre","%"+t+"%");if(q.error)throw q.error;const rows=(q.data||[]).sort((a,b)=>String(fecha(b)||"").localeCompare(String(fecha(a)||"")));if(!rows.length){$("berr").textContent="No encontré diagnósticos con ese dato.";$("detalle").classList.add("hidden");return}mostrar(rows)}catch(e){$("berr").textContent="No se pudo buscar. Revisa la sesión o la regla de lectura."}});
+
+function textoErrores(r,errs){const x=resp(r);return "Lead: "+r.nombre+" · "+(x.cargo||"")+" · "+Math.round(r.puntaje_total)+"/100 · "+mins(x.tiempo_segundos)+"\nErrores ("+errs.length+"):\n"+errs.map((i,n)=>{const c=correcta(i.pregunta);return (n+1)+". ["+i.area+"] "+i.pregunta+"\n   Eligió: "+(i.elegida||"(sin respuesta)")+(c?"\n   Correcta: "+c.txt+"\n   Nota: "+c.nota:"")}).join("\n")}
+
+function mostrar(rows){const r=rows[0],x=resp(r),ej=ejes(r),items=x.items||[],errs=items.filter(i=>i.ok===false||i.ok==="false");const ks=Object.keys(ej);const low=ks.length?ks.reduce((a,b)=>ej[b]<ej[a]?b:a):"";
+let h='<div class="row" style="align-items:flex-start"><div><h2 style="margin:0">'+esc(r.nombre)+'</h2><div class="muted small">'+esc(r.whatsapp)+' · '+esc(x.cargo||"")+(x.numero_convocatoria?' · convocatoria '+esc(x.numero_convocatoria):'')+' · '+esc(fmtF(fecha(r)))+'</div></div><div style="flex:0 0 auto;text-align:right"><div class="score">'+esc(Math.round(r.puntaje_total))+'</div><div class="muted small">de 100 · '+esc(mins(x.tiempo_segundos))+'</div></div></div>';
+h+='<div class="chips">'+ks.map(k=>'<span class="chip'+(k===low?' low':'')+'">'+esc(k)+' '+esc(ej[k])+'%</span>').join("")+'</div>';
+if(rows.length>1)h+='<div class="muted small">Tiene '+rows.length+' diagnósticos; se muestra el más reciente.</div>';
+h+='<div class="row" style="margin:12px 0"><button class="btn" type="button" id="copiar" style="flex:0 0 auto">Copiar errores</button>'+(r.whatsapp?'<a class="btn ghost" style="flex:0 0 auto;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+esc(String(r.whatsapp).replace(/\D/g,""))+'">Abrir WhatsApp</a>':'')+'<span class="muted small" id="copiado"></span></div>';
+h+='<div class="muted small" style="margin-bottom:4px">'+errs.length+' errores de '+items.length+' preguntas'+(BANCO.length?'':' · no se pudo cargar el banco de preguntas, por eso no aparece la respuesta correcta')+'</div>';
+h+=errs.map(i=>{const c=correcta(i.pregunta);return '<div class="e"><div class="a">'+esc(i.area)+'</div><div class="q">'+esc(i.pregunta)+'</div><div class="bad">Eligió: '+esc(i.elegida||"(sin respuesta)")+'</div>'+(c?'<div class="good">Correcta: '+esc(c.txt)+'</div><div class="n">'+esc(c.nota)+'</div>':'')+'</div>'}).join("");
+$("detalle").innerHTML=h;$("detalle").classList.remove("hidden");
+$("copiar").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(textoErrores(r,errs));$("copiado").textContent="Copiado. Pégalo en el chat para armar su semana 1."}catch(e){$("copiado").textContent="No se pudo copiar automáticamente."}});
+$("detalle").scrollIntoView({behavior:"smooth",block:"start"})}
+
+const PASOS=[["visita","Entraron a la página"],["inicio","Empezaron el diagnóstico"],["checkpoint","Terminaron las 12 preguntas"],["wa_rapido","Pidieron el puntaje rápido por WhatsApp"],["datos","Siguieron con las 36 restantes"],["avance24","Llegaron a la pregunta 24"],["fin_preguntas","Terminaron las 48"],["contacto","Dejaron su WhatsApp"]];
+async function embudo(){$("embudo").textContent="Cargando…";try{const desde=new Date(Date.now()-7*864e5).toISOString();const q=await sb.from("eventos").select("tipo,sesion,pregunta,src").gte("creado",desde).limit(50000);if(q.error)throw q.error;const set={},src={};(q.data||[]).forEach(e=>{const k=e.tipo==="avance"?"avance"+e.pregunta:e.tipo;(set[k]=set[k]||new Set()).add(e.sesion);if(e.tipo==="visita"){const s=e.src||"directo";(src[s]=src[s]||new Set()).add(e.sesion)}});const base=set.visita?set.visita.size:0;
+if(!base){$("embudo").textContent="Sin visitas registradas en los últimos 7 días.";return}
+$("embudo").innerHTML='<table class="funnel"><thead><tr><th>Paso</th><th>Personas</th><th>% de visitas</th><th style="width:30%"></th></tr></thead><tbody>'+PASOS.map(([k,t])=>{const n=set[k]?set[k].size:0,p=Math.round(n/base*100);return '<tr><td>'+t+'</td><td><b>'+n+'</b></td><td>'+p+'%</td><td><div class="bar" style="width:'+Math.max(p,1)+'%"></div></td></tr>'}).join("")+'</tbody></table><div class="muted small" style="margin-top:10px">Origen de las visitas: '+Object.keys(src).sort((a,b)=>src[b].size-src[a].size).map(s=>esc(s)+' '+src[s].size).join(" · ")+'</div>'}catch(e){$("embudo").innerHTML='<span class="err">No se pudo leer el embudo. ¿Ya creaste la regla de lectura de la tabla eventos?</span>'}}
+$("recargar").addEventListener("click",()=>{recientes();embudo()});
+sesion();
+</script>
+</body>
+</html>
