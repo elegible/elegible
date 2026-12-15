@@ -132,7 +132,7 @@ input,select{min-height:48px;padding:0 12px;border-radius:10px;border:1.5px soli
   <form id="fc" novalidate>
     <label>Tu WhatsApp<input id="wanum" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="300 123 4567" required></label>
     <label>Tu correo <span class="muted small" style="font-weight:400">(opcional)</span><input id="correo" type="email" autocomplete="email" maxlength="150"></label>
-    <label class="check"><input type="checkbox" id="okdatos"><span>Autorizo a Elegible a tratar mis datos para enviarme mi resultado y mi plan de estudio, según la Ley 1581 de 2012. Puedo pedir que los borren en cualquier momento escribiendo al WhatsApp 300 134 8259.</span></label>
+    <label class="check"><input type="checkbox" id="okdatos"><span>Autorizo a Elegible a tratar mis datos para enviarme mi resultado y mi plan de estudio, según la Ley 1581 de 2012. Puedo pedir que los borren en cualquier momento escribiendo al WhatsApp 300 138 7025.</span></label>
     <label class="check"><input type="checkbox" id="okwa"><span>Quiero recibir por WhatsApp recordatorios y novedades del concurso.</span></label>
     <p class="err hidden" id="cerr" role="alert"></p>
     <button class="btn" type="submit">Ver mi desglose y mis errores</button>
@@ -172,7 +172,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     <h2 style="font-size:24px">Recibe tu plan por WhatsApp</h2>
     <p style="margin:0">Te respondemos con tu plan de estudio por semanas, empezando por tu área más débil.</p>
     <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar mi resultado por WhatsApp</a>
-    <p class="small muted" style="margin:10px 0 0">Si el botón no abre, escribe al WhatsApp 300 134 8259.</p>
+    <p class="small muted" style="margin:10px 0 0">Si el botón no abre, escribe al WhatsApp 300 138 7025.</p>
   </div>
   <details><summary id="revsum">Revisar mis errores</summary><ol class="rev" id="rev"></ol></details>
 </main>
@@ -260,7 +260,7 @@ Q.forEach((q,k)=>{q[5]=k;q[6]=q[2].slice();const ok=q[2][q[3]];q[2]=mix(q[2].sli
 mix(Q);
 const QUICK=12;
 (function(){const pick=[],cnt={};Q.forEach(q=>{cnt[q[0]]=cnt[q[0]]||0;if(cnt[q[0]]<3){cnt[q[0]]++;pick.push(q)}});const rest=Q.filter(q=>pick.indexOf(q)<0);mix(pick);Q.length=0;pick.concat(rest).forEach(q=>Q.push(q))})();
-const WA="573001348259";
+const WA="573001387025";
 let i=0,ans=Array(Q.length).fill(null),nombre="",cargo="",conv="",src="",t0=0,tick=null,dur=0,datosOk=false,pausa=0;
 const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+" h ":"")+m+" min "+String(x).padStart(2,"0")+" s"};
 const clock=s=>{const m=Math.floor(s/60),x=s%60;return String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")};
