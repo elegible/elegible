@@ -82,9 +82,16 @@ tr.click{cursor:pointer} tr.click:hover{background:var(--penbg)}
     </section>
 
     <section class="card">
-      <h2>Embudo · últimos 7 días</h2>
-      <div class="muted small" style="margin:-6px 0 10px">Personas distintas que llegaron a cada paso.</div>
+      <div class="row" style="align-items:center"><h2 style="margin:0">Embudo · últimos 7 días</h2>
+        <select id="fsrc" style="flex:0 0 auto;width:auto"><option value="">Todas las fuentes</option><option value="ADS">Anuncio (ADS)</option><option value="IG">Instagram orgánico (IG)</option><option value="directo">Directo / sin fuente</option></select></div>
+      <div class="muted small" style="margin:6px 0 10px">Personas distintas que llegaron a cada paso.</div>
       <div id="embudo" class="muted small">Cargando…</div>
+    </section>
+
+    <section class="card">
+      <h2>Pidieron su puntaje por WhatsApp · últimos 7 días</h2>
+      <div class="muted small" style="margin:-6px 0 10px">Hicieron las 12 preguntas y tocaron “Prefiero recibir este puntaje por WhatsApp”. No dejan fila en diagnósticos: búscalos en WhatsApp Business por la hora y el texto “[fuente: …]”.</div>
+      <div id="rapidos" class="muted small">Cargando…</div>
     </section>
   </div>
 </div>
@@ -134,9 +141,13 @@ $("copiar").addEventListener("click",async()=>{try{await navigator.clipboard.wri
 $("detalle").scrollIntoView({behavior:"smooth",block:"start"})}
 
 const PASOS=[["visita","Entraron a la página"],["inicio","Empezaron el diagnóstico"],["checkpoint","Terminaron las 12 preguntas"],["wa_rapido","Pidieron el puntaje rápido por WhatsApp"],["datos","Siguieron con las 36 restantes"],["avance24","Llegaron a la pregunta 24"],["fin_preguntas","Terminaron las 48"],["contacto","Dejaron su WhatsApp"]];
-async function embudo(){$("embudo").textContent="Cargando…";try{const desde=new Date(Date.now()-7*864e5).toISOString();const q=await sb.from("eventos").select("tipo,sesion,pregunta,src").gte("creado",desde).limit(50000);if(q.error)throw q.error;const set={},src={};(q.data||[]).forEach(e=>{const k=e.tipo==="avance"?"avance"+e.pregunta:e.tipo;(set[k]=set[k]||new Set()).add(e.sesion);if(e.tipo==="visita"){const s=e.src||"directo";(src[s]=src[s]||new Set()).add(e.sesion)}});const base=set.visita?set.visita.size:0;
+async function embudo(){$("embudo").textContent="Cargando…";try{const desde=new Date(Date.now()-7*864e5).toISOString();const q=await sb.from("eventos").select("tipo,sesion,pregunta,src,cargo,puntaje,creado").gte("creado",desde).limit(50000);if(q.error)throw q.error;const fs=$("fsrc").value;rapidos((q.data||[]).filter(e=>e.tipo==="wa_rapido"));const set={},src={};(q.data||[]).filter(e=>!fs||(e.src||"directo")===fs).forEach(e=>{const k=e.tipo==="avance"?"avance"+e.pregunta:e.tipo;(set[k]=set[k]||new Set()).add(e.sesion);if(e.tipo==="visita"){const s=e.src||"directo";(src[s]=src[s]||new Set()).add(e.sesion)}});const base=set.visita?set.visita.size:0;
 if(!base){$("embudo").textContent="Sin visitas registradas en los últimos 7 días.";return}
 $("embudo").innerHTML='<table class="funnel"><thead><tr><th>Paso</th><th>Personas</th><th>% de visitas</th><th style="width:30%"></th></tr></thead><tbody>'+PASOS.map(([k,t])=>{const n=set[k]?set[k].size:0,p=Math.round(n/base*100);return '<tr><td>'+t+'</td><td><b>'+n+'</b></td><td>'+p+'%</td><td><div class="bar" style="width:'+Math.max(p,1)+'%"></div></td></tr>'}).join("")+'</tbody></table><div class="muted small" style="margin-top:10px">Origen de las visitas: '+Object.keys(src).sort((a,b)=>src[b].size-src[a].size).map(s=>esc(s)+' '+src[s].size).join(" · ")+'</div>'}catch(e){$("embudo").innerHTML='<span class="err">No se pudo leer el embudo. ¿Ya creaste la regla de lectura de la tabla eventos?</span>'}}
+function rapidos(rows){rows.sort((a,b)=>b.creado.localeCompare(a.creado));const vistos=new Set(),u=rows.filter(e=>!vistos.has(e.sesion)&&vistos.add(e.sesion));
+if(!u.length){$("rapidos").textContent="Nadie en los últimos 7 días.";return}
+$("rapidos").innerHTML='<table><thead><tr><th>Fecha</th><th>Fuente</th><th>Puntaje (12 preg.)</th><th>Cargo</th></tr></thead><tbody>'+u.map(e=>'<tr><td>'+esc(new Date(e.creado).toLocaleString("es-CO",{timeZone:"America/Bogota",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}))+'</td><td>'+esc(e.src||"directo")+'</td><td>'+(e.puntaje==null?'<span class="muted">—</span>':'<b>'+e.puntaje+'</b>')+'</td><td>'+esc(e.cargo||"")+'</td></tr>').join("")+'</tbody></table>'}
+$("fsrc").addEventListener("change",embudo);
 $("recargar").addEventListener("click",()=>{recientes();embudo()});
 sesion();
 </script>
