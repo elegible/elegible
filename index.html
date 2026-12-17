@@ -65,7 +65,7 @@ input,select{min-height:48px;padding:0 12px;border-radius:10px;border:1.5px soli
   </div>
   <div id="teaser" class="teaser" aria-label="Primera pregunta del diagnóstico"></div>
   <button class="btn" type="button" id="go" style="width:100%;margin:4px 0 6px">Empezar gratis: 12 preguntas</button>
-  <p class="small muted" style="margin:0 0 22px">Sin registro para empezar. Tu avance se guarda en este celular.</p>
+  <p class="small muted" style="margin:0 0 22px">Sin registro para empezar. Tu avance se guarda en este celular. Medimos nuestros anuncios con el píxel de Meta: <a href="privacidad.html" target="_blank" rel="noopener">privacidad</a>.</p>
 
   <div class="sheet" id="sheet0" aria-hidden="true"></div>
   <ul class="facts">
@@ -283,7 +283,15 @@ sheet($("sheet0"),"none");
 try{const s=JSON.parse(localStorage.getItem("elegible-diag")||"null");if(s){nombre=s.nombre||"";cargo=s.cargo||"";conv=s.conv||"";$("nombre").value=nombre;$("cargo").value=cargo;$("conv").value=conv}}catch(e){}
 const SB_URL="https://wveuoziiscxvokplnvjk.supabase.co",SB_KEY="sb_publishable_h0h6-uE_0Z7mJTQfRugBcQ_FrS2HkIf";
 let SES="";try{SES=localStorage.getItem("elegible-sesion")||"";if(!SES){SES=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("elegible-sesion",SES)}}catch(e){SES="s"+Math.random().toString(36).slice(2,10)}
-function evento(tipo,x){x=x||{};try{fetch(SB_URL+"/rest/v1/eventos",{method:"POST",keepalive:true,headers:{"apikey":SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({sesion:SES,tipo:tipo,cargo:x.cargo||cargo||null,src:src||null,pregunta:x.pregunta==null?null:x.pregunta,puntaje:x.puntaje==null?null:x.puntaje})}).catch(()=>{})}catch(e){}}
+/* Píxel de Meta: vacío = apagado. No se carga en enlaces con resultados, nombre o código, y nunca envía nombre, WhatsApp, respuestas ni puntaje */
+const PIXEL="";
+const FBEV={inicio:"StartTrial",checkpoint:"CompleteRegistration",wa_rapido:"Contact",contacto:"Lead"};
+let pixelOn=false;
+function iniciarPixel(){try{const p=new URLSearchParams(location.search);if(!/^\d{10,20}$/.test(PIXEL)||p.has("r")||p.has("n")||p.has("c"))return;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq("set","autoConfig",false,PIXEL);fbq("init",PIXEL);fbq("track","PageView");pixelOn=true}catch(e){}}
+iniciarPixel();
+function evento(tipo,x){x=x||{};if(pixelOn&&FBEV[tipo])try{fbq("track",FBEV[tipo])}catch(e){}try{fetch(SB_URL+"/rest/v1/eventos",{method:"POST",keepalive:true,headers:{"apikey":SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({sesion:SES,tipo:tipo,cargo:x.cargo||cargo||null,src:src||null,pregunta:x.pregunta==null?null:x.pregunta,puntaje:x.puntaje==null?null:x.puntaje})}).catch(()=>{})}catch(e){}}
 const PROG="elegible-progreso",hitos={};
 /* Código para retomar el diagnóstico en otro navegador (va en el enlace del mensaje de WhatsApp) */
 let CODE="";try{CODE=localStorage.getItem("elegible-codigo")||""}catch(e){}
