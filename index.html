@@ -39,6 +39,7 @@ button,select,input{font:inherit;font-size:16px}
 .sheet i.on{background:var(--pen);border-color:var(--pen)}
 .sheet i.now{border-color:var(--dot);background:var(--dot);box-shadow:0 0 0 3px color-mix(in srgb,var(--dot) 35%,transparent)}
 .sheet i.ok{background:var(--ok);border-color:var(--ok)}.sheet i.no{background:transparent;border-color:var(--bad);border-width:2px}
+.sheet.corta{grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:12px;margin:14px 0}
 .teaser{border:1.5px solid var(--pen);border-radius:14px;padding:16px;margin:0 0 14px;background:var(--penbg)}
 .teaser .q{margin:8px 0 12px;font-size:18px}
 .teaser .opt{margin-bottom:8px;background:var(--bg)}
@@ -267,15 +268,17 @@ Q.forEach((q,k)=>{q[5]=k;q[6]=q[2].slice();const ok=q[2][q[3]];q[2]=mix(q[2].sli
 mix(Q);
 const QUICK=12;
 (function(){const pick=[],cnt={};Q.forEach(q=>{cnt[q[0]]=cnt[q[0]]||0;if(cnt[q[0]]<3){cnt[q[0]]++;pick.push(q)}});const rest=Q.filter(q=>pick.indexOf(q)<0);mix(pick);Q.length=0;pick.concat(rest).forEach(q=>Q.push(q))})();
-/* Quien llega del anuncio empieza con una pregunta de Constitución conocida y rápida */
-try{if(new URLSearchParams(location.search).get("src")==="ADS"){const a=Q.findIndex(q=>q[5]===7);if(a>=0){let p=a;if(a>=QUICK){p=Q.findIndex((q,k)=>k<QUICK&&q[0]===0);if(p<0)p=0;[Q[a],Q[p]]=[Q[p],Q[a]]}[Q[0],Q[p]]=[Q[p],Q[0]]}}}catch(e){}
+/* Todos empiezan con una pregunta corta y cotidiana (la 32 del banco); se conservan 3 preguntas por área en las 12 primeras */
+const PRIMERA=32;
+{const a=Q.findIndex(q=>q[5]===PRIMERA);if(a>=0){let p=a;if(a>=QUICK){p=Q.findIndex((q,k)=>k<QUICK&&q[0]===Q[a][0]);if(p<0)p=0;[Q[a],Q[p]]=[Q[p],Q[a]]}[Q[0],Q[p]]=[Q[p],Q[0]]}}
 const WA="573001387025";
 let i=0,ans=Array(Q.length).fill(null),nombre="",cargo="",conv="",src="",t0=0,tick=null,dur=0,datosOk=false,pausa=0;
 const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+" h ":"")+m+" min "+String(x).padStart(2,"0")+" s"};
 const clock=s=>{const m=Math.floor(s/60),x=s%60;return String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")};
 try{src=new URLSearchParams(location.search).get("src")||""}catch(e){}
 const $=id=>document.getElementById(id);
-function sheet(el,mode){el.innerHTML=Q.map((q,k)=>{let c="";if(mode==="quiz"){c=ans[k]!==null?"on":"";if(k===i)c+=" now"}else if(mode==="res"){c=ans[k]===q[3]?"ok":"no"}return '<i class="'+c+'"></i>'}).join("")}
+/* En la versión rápida se muestran solo 12 círculos; los 48 aparecen si la persona decide seguir */
+function sheet(el,mode){const corta=mode!=="res"&&!datosOk;el.classList.toggle("corta",corta);el.innerHTML=(corta?Q.slice(0,QUICK):Q).map((q,k)=>{let c="";if(mode==="quiz"){c=ans[k]!==null?"on":"";if(k===i)c+=" now"}else if(mode==="res"){c=ans[k]===q[3]?"ok":"no"}return '<i class="'+c+'"></i>'}).join("")}
 sheet($("sheet0"),"none");
 try{const s=JSON.parse(localStorage.getItem("elegible-diag")||"null");if(s){nombre=s.nombre||"";cargo=s.cargo||"";conv=s.conv||"";$("nombre").value=nombre;$("cargo").value=cargo;$("conv").value=conv}}catch(e){}
 const SB_URL="https://wveuoziiscxvokplnvjk.supabase.co",SB_KEY="sb_publishable_h0h6-uE_0Z7mJTQfRugBcQ_FrS2HkIf";
