@@ -283,8 +283,8 @@ sheet($("sheet0"),"none");
 try{const s=JSON.parse(localStorage.getItem("elegible-diag")||"null");if(s){nombre=s.nombre||"";cargo=s.cargo||"";conv=s.conv||"";$("nombre").value=nombre;$("cargo").value=cargo;$("conv").value=conv}}catch(e){}
 const SB_URL="https://wveuoziiscxvokplnvjk.supabase.co",SB_KEY="sb_publishable_h0h6-uE_0Z7mJTQfRugBcQ_FrS2HkIf";
 let SES="";try{SES=localStorage.getItem("elegible-sesion")||"";if(!SES){SES=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("elegible-sesion",SES)}}catch(e){SES="s"+Math.random().toString(36).slice(2,10)}
-/* Píxel de Meta: vacío = apagado. No se carga en enlaces con resultados, nombre o código, y nunca envía nombre, WhatsApp, respuestas ni puntaje */
-const PIXEL="";
+/* Píxel de Meta (vacío = apagado). No se carga en enlaces con resultados, nombre o código, y nunca envía nombre, WhatsApp, respuestas ni puntaje */
+const PIXEL="1545148897459845";
 const FBEV={inicio:"StartTrial",checkpoint:"CompleteRegistration",wa_rapido:"Contact",contacto:"Lead"};
 let pixelOn=false;
 function iniciarPixel(){try{const p=new URLSearchParams(location.search);if(!/^\d{10,20}$/.test(PIXEL)||p.has("r")||p.has("n")||p.has("c"))return;
