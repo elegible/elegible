@@ -172,7 +172,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   <h2 id="rtitle"></h2>
   <div class="score"><b id="rscore"></b><span class="muted">de 100</span><span class="muted small" id="rtime" style="margin-left:auto"></span></div>
   <div class="meter" aria-hidden="true"><b></b><i id="rbar"></i><em></em><small>65 para seguir</small><strong>Zona competitiva: 85+</strong></div>
-  <p class="small" id="rzone" style="margin:0 0 18px">Pasar el 65 no basta: hay cerca de 100 aspirantes por vacante y, para entrar a la lista de elegibles, necesitas al menos el 70% del puntaje total del concurso. Este diagnóstico mide el núcleo general; tu prueba también evalúa el núcleo específico de tu cargo.</p>
+  <p class="small" id="rzone" style="margin:0 0 18px">Pasar el 65 no basta: hay cerca de 100 aspirantes por vacante y, para entrar a la lista de elegibles, necesitas al menos el 70% del puntaje total del concurso. Este diagnóstico mide el núcleo general; tu prueba también evalúa el núcleo específico de tu cargo. El puntaje cuenta solo conocimientos; competencias comportamentales es una prueba aparte, que clasifica pero no elimina.</p>
   <div class="sheet" id="sheet2" aria-hidden="true"></div>
   <p class="small muted" id="leyenda" style="margin-top:-8px">Verde relleno: acertaste · Círculo rojo: fallaste</p>
   <div class="rows" id="rows"></div>
@@ -300,11 +300,11 @@ let CODE="";try{CODE=localStorage.getItem("elegible-codigo")||""}catch(e){}
 const nuevoCodigo=()=>{let c="";const a="abcdefghijkmnpqrstuvwxyz23456789";const r=new Uint8Array(10);crypto.getRandomValues(r);r.forEach(v=>c+=a[v%a.length]);return c};
 function subirProg(d){if(!CODE)return;try{fetch(SB_URL+"/rest/v1/rpc/guardar_progreso",{method:"POST",keepalive:true,headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_codigo:CODE,p_datos:d})}).catch(()=>{})}catch(e){}}
 function saveProg(){try{const a={};Q.forEach((q,k)=>{if(ans[k]!==null)a[q[5]]=q[6].indexOf(q[2][ans[k]])});const d={a:a,o:Q.map(q=>q[5]),el:Math.floor((Date.now()-t0)/1000),nombre:nombre,cargo:cargo,conv:conv,d:datosOk,ts:Date.now()};localStorage.setItem(PROG,JSON.stringify(d));subirProg(d)}catch(e){}}
-function checkpoint(){clearInterval(tick);pausa=Math.floor((Date.now()-t0)/1000);let ok=0;const qa=[0,0,0,0],qt=[0,0,0,0];for(let k=0;k<QUICK;k++){qt[Q[k][0]]++;if(ans[k]===Q[k][3]){ok++;qa[Q[k][0]]++}}const sc=Math.round(ok/QUICK*100);quickSc=sc;if(!CODE){CODE=nuevoCodigo();try{localStorage.setItem("elegible-codigo",CODE)}catch(e){}}saveProg();
+function checkpoint(){clearInterval(tick);pausa=Math.floor((Date.now()-t0)/1000);let ok=0;const qa=[0,0,0,0],qt=[0,0,0,0];for(let k=0;k<QUICK;k++){qt[Q[k][0]]++;if(ans[k]===Q[k][3]){ok++;qa[Q[k][0]]++}}const sc=Math.round((qa[0]+qa[1]+qa[2])/Math.max(1,qt[0]+qt[1]+qt[2])*100);quickSc=sc;/* el 65 solo mide conocimientos; comportamentales es otra prueba */if(!CODE){CODE=nuevoCodigo();try{localStorage.setItem("elegible-codigo",CODE)}catch(e){}}saveProg();
 const QN=["Constitución","Disciplinario","Función pública","Comportamental"];let ql=0;for(let a=1;a<4;a++)if(qt[a]&&qa[a]/qt[a]<qa[ql]/qt[ql])ql=a;
 const qdes=QN.map((n,a)=>n+" "+qa[a]+"/"+qt[a]).join(", ");
 $("ctitle").textContent=sc>=85?"Vas muy bien: estás por encima del corte.":sc>=65?"Pasarías el corte, pero con poco margen.":"Hoy no alcanzarías el 65 eliminatorio.";
-$("cscore").textContent=sc;$("cnote").textContent="Acertaste "+ok+" de "+QUICK+". Es un puntaje inicial: con las 48 preguntas sabrás con precisión tu área más débil y tu zona real.";
+$("cscore").textContent=sc;$("cnote").textContent="Acertaste "+ok+" de "+QUICK+". El puntaje cuenta solo las preguntas de conocimientos, que son las del 65; competencias comportamentales es otra prueba (20 %, clasificatoria). Es un puntaje inicial: con las 48 preguntas sabrás con precisión tu área más débil y tu zona real.";
 waqMsg=c=>"Hola Elegible, hice la versión rápida del diagnóstico Procuraduría (12 preguntas)."+(c?" Cargo: "+c+".":"")+" Mi puntaje inicial: "+sc+"/100. "+qdes+". Área a reforzar: "+QN[ql]+". Quiero saber cómo prepararme. Para seguir con las 36 preguntas: https://elegible.github.io/elegible/?c="+CODE+"&src=WA [fuente: "+(src||"directo")+"]";
 $("waq").href="https://wa.me/"+WA+"?text="+encodeURIComponent(waqMsg($("cargo").value));
 $("start").parentElement.classList.add("hidden");$("quiz").classList.add("hidden");$("check").classList.remove("hidden");evento("checkpoint",{puntaje:sc});window.scrollTo(0,0)}
@@ -351,14 +351,14 @@ puntaje_total:sc,puntaje_por_eje:eje,
 respuestas:{cargo:cargo,numero_convocatoria:conv||null,tiempo_segundos:dur,items:Q.map((q,k)=>({area:CORTO[q[0]],pregunta:q[1].slice(0,140),elegida:ans[k]===null?null:q[2][ans[k]],ok:ans[k]===q[3]}))},
 utm:{src:src||null,utm_source:qs.get("utm_source"),utm_medium:qs.get("utm_medium"),utm_campaign:qs.get("utm_campaign"),referrer:document.referrer||null}};
 fetch(SB_URL+"/rest/v1/diagnosticos",{method:"POST",keepalive:true,headers:{"apikey":SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(fila)}).then(r=>{if(!r.ok)r.text().then(t=>console.warn("Elegible: no se guardó el diagnóstico",r.status,t))}).catch(err=>console.warn("Elegible: sin conexión al guardar",err))}catch(err){console.warn(err)}}
-function result(){const per=AREAS.map(()=>0),tot=AREAS.map(()=>0);Q.forEach(q=>tot[q[0]]++);let ok=0;Q.forEach((q,k)=>{if(ans[k]===q[3]){ok++;per[q[0]]++}});const sc=Math.round(ok/Q.length*100);
+function result(){const per=AREAS.map(()=>0),tot=AREAS.map(()=>0);Q.forEach(q=>tot[q[0]]++);let ok=0;Q.forEach((q,k)=>{if(ans[k]===q[3]){ok++;per[q[0]]++}});const sc=Math.round((per[0]+per[1]+per[2])/Math.max(1,tot[0]+tot[1]+tot[2])*100);/* solo conocimientos: es lo que mide el 65 eliminatorio */
 $("res").classList.remove("hidden");$("offer").classList.remove("hidden");
 const zona=sc>=85?"competitiva":sc>=65?"pasa el corte":"por debajo del corte";
 $("rtitle").textContent=sc>=85?nombre+", estás en zona competitiva. Ahora el reto es el núcleo específico de tu cargo.":sc>=65?nombre+", pasarías el corte, pero todavía no estás en zona competitiva.":nombre+", hoy no alcanzarías el 65 eliminatorio. Todavía hay tiempo para cerrarlo.";
 $("rscore").textContent=sc;$("rtime").textContent="Tiempo: "+fmt(dur);$("rbar").style.width=sc+"%";sheet($("sheet2"),"res");
 const rat=per.map((p,k)=>p/tot[k]);const low=rat.indexOf(Math.min(...rat));
 $("rows").innerHTML=AREAS.map((a,k)=>'<div class="row"><div class="lab"><span></span><span>'+per[k]+'/'+tot[k]+'</span></div><div class="bar"><i style="width:'+Math.round(rat[k]*100)+'%"></i></div></div>').join("");
-[...$("rows").children].forEach((r,k)=>{r.querySelector("span").textContent=AREAS[k]+(k===low?" · tu prioridad":"")});
+[...$("rows").children].forEach((r,k)=>{r.querySelector("span").textContent=AREAS[k]+(k===3?" · prueba aparte, no suma al 65":"")+(k===low?" · tu prioridad":"")});
 const wrong=Q.map((q,k)=>[q,k]).filter(([q,k])=>ans[k]!==q[3]);
 $("revsum").textContent="Revisar mis errores ("+wrong.length+")";
 $("rev").innerHTML=wrong.map(()=>'<li><b></b><br><span class="small"></span></li>').join("");
