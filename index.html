@@ -195,9 +195,9 @@ footer{border-top:1.5px solid var(--line);margin-top:32px;padding-top:16px}
 <section class="wrap hidden" id="offer" style="padding-top:0">
   <div class="plan">
     <p class="muted small" style="margin:0">Plan Elegible Procuraduría · hasta el día de tu prueba</p>
-    <div class="price"><b>COP 99.000</b><s>COP 149.000</s></div>
-    <p class="small" style="margin:0"><b>Precio fundador hasta el 31 de diciembre.</b> Desde el 1 de enero: COP 149.000.</p>
-    <p class="small" style="margin:4px 0 0">También puedes pagarlo en 2 cuotas: COP 50.000 hoy y COP 49.000 el 15 de enero.</p>
+    <div class="price" id="pr-valor"><b>COP 99.000</b><s>COP 149.000</s></div>
+    <p class="small" id="pr-nota" style="margin:0"><b>Precio fundador hasta el 31 de diciembre.</b> Desde el 1 de enero: COP 149.000.</p>
+    <p class="small" id="pr-cuotas" style="margin:4px 0 0">También puedes pagarlo en 2 cuotas: COP 50.000 hoy y COP 49.000 el 15 de enero.</p>
     <ul>
       <li>Plan de estudio semanal según tu diagnóstico y tu cargo</li>
       <li>Un simulacro nuevo cada semana con explicación de cada respuesta</li>
@@ -351,7 +351,9 @@ puntaje_total:sc,puntaje_por_eje:eje,
 respuestas:{cargo:cargo,numero_convocatoria:conv||null,tiempo_segundos:dur,items:Q.map((q,k)=>({area:CORTO[q[0]],pregunta:q[1].slice(0,140),elegida:ans[k]===null?null:q[2][ans[k]],ok:ans[k]===q[3]}))},
 utm:{src:src||null,utm_source:qs.get("utm_source"),utm_medium:qs.get("utm_medium"),utm_campaign:qs.get("utm_campaign"),referrer:document.referrer||null}};
 fetch(SB_URL+"/rest/v1/diagnosticos",{method:"POST",keepalive:true,headers:{"apikey":SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(fila)}).then(r=>{if(!r.ok)r.text().then(t=>console.warn("Elegible: no se guardó el diagnóstico",r.status,t))}).catch(err=>console.warn("Elegible: sin conexión al guardar",err))}catch(err){console.warn(err)}}
-function result(){const per=AREAS.map(()=>0),tot=AREAS.map(()=>0);Q.forEach(q=>tot[q[0]]++);let ok=0;Q.forEach((q,k)=>{if(ans[k]===q[3]){ok++;per[q[0]]++}});const sc=Math.round((per[0]+per[1]+per[2])/Math.max(1,tot[0]+tot[1]+tot[2])*100);/* solo conocimientos: es lo que mide el 65 eliminatorio */
+const FUNDADOR=()=>new Date()<new Date("2027-01-01T00:00:00-05:00");/* medianoche del 31 de diciembre, hora de Colombia */
+function precio(){if(FUNDADOR())return;$("pr-valor").innerHTML="<b>COP 149.000</b>";$("pr-nota").textContent="Un solo pago por tu preparación hasta la prueba.";$("pr-cuotas").classList.add("hidden");$("wa2").textContent="Quiero el plan completo"}
+function result(){precio();const per=AREAS.map(()=>0),tot=AREAS.map(()=>0);Q.forEach(q=>tot[q[0]]++);let ok=0;Q.forEach((q,k)=>{if(ans[k]===q[3]){ok++;per[q[0]]++}});const sc=Math.round((per[0]+per[1]+per[2])/Math.max(1,tot[0]+tot[1]+tot[2])*100);/* solo conocimientos: es lo que mide el 65 eliminatorio */
 $("res").classList.remove("hidden");$("offer").classList.remove("hidden");
 const zona=sc>=85?"competitiva":sc>=65?"pasa el corte":"por debajo del corte";
 $("rtitle").textContent=sc>=85?nombre+", estás en zona competitiva. Ahora el reto es el núcleo específico de tu cargo.":sc>=65?nombre+", pasarías el corte, pero todavía no estás en zona competitiva.":nombre+", hoy no alcanzarías el 65 eliminatorio. Todavía hay tiempo para cerrarlo.";
@@ -371,7 +373,7 @@ const cod=[];Q.forEach((q,k)=>{cod[q[5]]=ans[k]===null?"x":String(q[6].indexOf(q
 const enlace=location.origin+location.pathname+"?r="+cod.join("")+"&n="+encodeURIComponent(nombre)+"&c="+encodeURIComponent(cargo)+"&t="+dur;
 const msg="Hola Elegible, soy "+nombre+". Hice el diagnóstico Procuraduría. "+datos+" Quiero mi plan de estudio."+fuente+"\n\nMis respuestas: "+enlace;
 $("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
-$("wa2").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Elegible, soy "+nombre+". Quiero el plan Procuraduría con precio fundador de COP 99.000. "+datos+fuente);
+$("wa2").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Elegible, soy "+nombre+". Quiero el plan Procuraduría "+(FUNDADOR()?"con precio fundador de COP 99.000. ":"de COP 149.000. ")+datos+fuente);
 ultimo={sc:sc,per:per,tot:tot,CORTO:CORTO};
 if(revision){document.querySelector("#res details").open=true}
 window.scrollTo(0,0)}
