@@ -35,7 +35,7 @@
     const cods = [...new Map(D.map(f => [f[1], f])).values()].sort((a, b) => a[1] < b[1] ? -1 : 1);
     const grupos = {}; cods.forEach(f => (grupos[NIVEL[f[1][0]]] = grupos[NIVEL[f[1][0]]] || []).push(f));
     caja.innerHTML = `<div class="insc"><label>Código y cargo al que te inscribiste<select class="i-cod"><option value="">Elige tu cargo</option>${Object.keys(grupos).map(g => `<optgroup label="${g}">${grupos[g].map(f => `<option value="${f[1]}">${esc(cargo(f))}</option>`).join('')}</optgroup>`).join('')}<option value="no">No estoy inscrito</option></select></label>
-<div class="i-conv oculto"><label><span class="i-tit"></span><input class="i-busca" type="search" autocomplete="off" placeholder="Número o palabra, ej. 148 o jurídica"></label><p class="nota i-ayuda" style="margin:8px 0" aria-live="polite"></p><div class="lista"></div></div>
+<div class="i-conv oculto"><label><span class="i-tit"></span><input class="i-busca" type="search" autocomplete="off" placeholder="Número (000) o palabra, ej. jurídica"></label><p class="nota i-ayuda" style="margin:8px 0" aria-live="polite"></p><div class="lista"></div></div>
 <div class="i-hecha oculto hecha" aria-live="polite"></div></div>`;
     const q = s => caja.querySelector(s), sel = q('.i-cod'), busca = q('.i-busca');
     const ver = (el, si) => el.classList.toggle('oculto', !si);
