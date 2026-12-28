@@ -348,7 +348,8 @@ if(!/^3\d{9}$/.test(w))m="Escribe tu número de celular de 10 dígitos, sin +57 
 if(m){$("cerr").textContent=m;$("cerr").classList.remove("hidden");return}
 wanum=w;correo=c;okwa=$("okwa").checked;try{localStorage.setItem("elegible-diag",JSON.stringify({nombre,cargo,conv,wa:w,correo:c}))}catch(e){}
 parcial(false);evento("contacto",{puntaje:ultimo.sc});guardar(ultimo.sc,ultimo.per,ultimo.tot,ultimo.CORTO);$("rows").scrollIntoView({behavior:"smooth",block:"start"})});
-function guardar(sc,per,tot,CORTO){if(revision||guardado)return;guardado=true;try{const qs=new URLSearchParams(location.search),eje={};CORTO.forEach((a,k)=>eje[a]=Math.round(per[k]/tot[k]*100));
+function volverApp(s){try{if(!/^app/.test(s||"")||document.getElementById("volver-app"))return;const a=document.createElement("a");a.id="volver-app";a.href="https://elegible.github.io/app/";a.textContent="Volver a la app: ver mi resultado y mi Semana 1 gratis";a.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:block;text-align:center;background:#1d5e4a;color:#fff;font:600 16px/1.3 system-ui,sans-serif;padding:16px;border-radius:12px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)";document.body.appendChild(a);document.body.style.paddingBottom="90px"}catch(e){}}
+function guardar(sc,per,tot,CORTO){if(revision||guardado)return;guardado=true;volverApp(src);try{const qs=new URLSearchParams(location.search),eje={};CORTO.forEach((a,k)=>eje[a]=Math.round(per[k]/tot[k]*100));
 const fila={convocatoria_id:"procuraduria",nombre:nombre,whatsapp:"57"+wanum,correo:correo||null,acepta_datos:true,acepta_whatsapp:okwa,
 puntaje_total:sc,puntaje_por_eje:eje,
 respuestas:{cargo:cargo,numero_convocatoria:conv||null,tiempo_segundos:dur,items:Q.map((q,k)=>({area:CORTO[q[0]],pregunta:q[1].slice(0,140),elegida:ans[k]===null?null:q[2][ans[k]],ok:ans[k]===q[3]}))},
