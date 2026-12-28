@@ -25,6 +25,7 @@ h1{font-size:clamp(32px,6vw,46px)}h2{font-size:clamp(24px,4vw,32px)}
 .muted{color:var(--soft)}.small{font-size:14px}
 button,select,input{font:inherit;font-size:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--pen);color:var(--onpen);font-weight:600;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn:focus-visible,select:focus-visible,input:focus-visible,.opt:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
 .hidden{display:none!important}
@@ -63,9 +64,17 @@ input,select{min-height:48px;padding:0 12px;border-radius:10px;border:1.5px soli
     <button class="btn" type="button" id="resumego" style="width:100%">Continuar donde iba</button>
     <button type="button" id="resumenew" style="background:none;border:0;color:var(--pen);text-decoration:underline;margin-top:10px;cursor:pointer;font-size:14px">Empezar de nuevo</button>
   </div>
-  <div id="teaser" class="teaser" aria-label="Primera pregunta del diagnóstico"></div>
-  <button class="btn" type="button" id="go" style="width:100%;margin:4px 0 6px">Empezar gratis: 12 preguntas</button>
-  <p class="small muted" style="margin:0 0 22px">Sin registro para empezar. Tu avance se guarda en este celular. Medimos nuestros anuncios con el píxel de Meta: <a href="privacidad.html" target="_blank" rel="noopener">privacidad</a>.</p>
+  <div class="teaser" id="caja-insc">
+    <p style="margin:0 0 4px;font-weight:600">Primero, tu inscripción<span class="dot">.</span></p>
+    <p class="small" style="margin:0 0 14px">El diagnóstico y la Semana 1 son gratis para quienes ya están inscritos en el concurso. Con tu cargo y tu convocatoria preparamos tu plan.</p>
+    <div id="insc"></div>
+    <div id="noinsc" class="hidden" style="margin-top:14px">
+      <p class="small" style="margin:0 0 12px">Las inscripciones de este concurso cerraron el 18 de septiembre de 2026 y este diagnóstico es para inscritos. Si quieres, te avisamos cuando abra un nuevo concurso.</p>
+      <a class="btn ghost" id="wanoinsc" target="_blank" rel="noopener" style="width:100%" href="https://wa.me/573001387025?text=Hola%20Elegible%2C%20no%20estoy%20inscrito%20en%20el%20concurso.%20Quiero%20que%20me%20avisen%20cuando%20abra%20uno%20nuevo.">Avísenme del próximo concurso</a>
+    </div>
+  </div>
+  <button class="btn" type="button" id="go" disabled style="width:100%;margin:4px 0 6px">Empezar gratis: 12 preguntas</button>
+  <p class="small muted" style="margin:0 0 22px">Sin pago ni contraseña. Tu avance se guarda en este celular. Medimos nuestros anuncios con el píxel de Meta: <a href="privacidad.html" target="_blank" rel="noopener">privacidad</a>.</p>
 
   <div class="sheet" id="sheet0" aria-hidden="true"></div>
   <ul class="facts">
@@ -96,19 +105,6 @@ input,select{min-height:48px;padding:0 12px;border-radius:10px;border:1.5px soli
   <p style="margin:0 0 12px">Para ver tu desglose por área y tu plan de estudio, completa las 36 preguntas restantes (unos 35 minutos). Puedes pausar y seguir después.</p>
   <form id="f">
     <label>Tu nombre<input id="nombre" autocomplete="given-name" required maxlength="40"></label>
-    <label>Cargo al que te inscribiste
-      <select id="cargo" required>
-        <option value="">Elige tu cargo</option>
-        <optgroup label="Asesor"><option>1AS-19 · Asesor grado 19</option><option>1AS-21 · Asesor grado 21</option><option>1AS-22 · Asesor grado 22</option><option>1AS-24 · Asesor grado 24</option></optgroup>
-        <optgroup label="Ejecutivo"><option>2JD-22 · Jefe de división grado 22</option></optgroup>
-        <optgroup label="Profesional"><option>3PJ-EC · Procurador judicial II</option><option>3PJ-EG · Procurador judicial I</option><option>3PU-18 · Profesional universitario grado 18</option><option>3PU-17 · Profesional universitario grado 17</option><option>3PU-15 · Profesional universitario grado 15</option><option>3CA-17 · Coordinador administrativo grado 17</option></optgroup>
-        <optgroup label="Técnico"><option>4SU · Sustanciador (grados 8 a 11)</option><option>4SP · Secretario de procuraduría (grados 10 a 13)</option><option>4TM · Técnico administrativo</option><option>4TI · Técnico investigador</option><option>4TC · Técnico en criminalística</option></optgroup>
-        <optgroup label="Administrativo"><option>5OF-06 · Oficinista</option><option>5AM · Auxiliar administrativo</option><option>5SE · Secretario</option><option>5SJ · Secretario ejecutivo</option></optgroup>
-        <optgroup label="Operativo"><option>6AS · Auxiliar de servicios generales</option><option>6CH · Conductor</option><option>6CI-04 · Citador</option><option>6AN · Auxiliar de mantenimiento</option></optgroup>
-        <option>Aún no sé</option>
-      </select>
-    </label>
-    <label>Número de convocatoria <span class="muted small" style="font-weight:400">(opcional, ej. 148)</span><input id="conv" inputmode="numeric" maxlength="4" pattern="[0-9]*"></label>
     <button class="btn" type="submit" style="width:100%">Seguir con las 36 preguntas restantes</button>
   </form>
   <a class="btn ghost" id="waq" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:12px">Prefiero recibir este puntaje por WhatsApp</a>
@@ -212,6 +208,7 @@ footer{border-top:1.5px solid var(--line);margin-top:32px;padding-top:16px}
   </footer>
 </section>
 
+<script src="inscripcion.js?v=1"></script>
 <script>
 {
 const AREAS=["Constitución y Ministerio Público","Régimen disciplinario","Función pública y procedimiento","Competencias comportamentales"];
@@ -282,7 +279,7 @@ const $=id=>document.getElementById(id);
 /* En la versión rápida se muestran solo 12 círculos; los 48 aparecen si la persona decide seguir */
 function sheet(el,mode){const corta=mode!=="res"&&!datosOk;el.classList.toggle("corta",corta);el.innerHTML=(corta?Q.slice(0,QUICK):Q).map((q,k)=>{let c="";if(mode==="quiz"){c=ans[k]!==null?"on":"";if(k===i)c+=" now"}else if(mode==="res"){c=ans[k]===q[3]?"ok":"no"}return '<i class="'+c+'"></i>'}).join("")}
 sheet($("sheet0"),"none");
-try{const s=JSON.parse(localStorage.getItem("elegible-diag")||"null");if(s){nombre=s.nombre||"";cargo=s.cargo||"";conv=s.conv||"";$("nombre").value=nombre;$("cargo").value=cargo;$("conv").value=conv}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("elegible-diag")||"null");if(s){nombre=s.nombre||"";cargo=s.cargo||"";conv=s.conv||"";$("nombre").value=nombre}}catch(e){}
 const SB_URL="https://wveuoziiscxvokplnvjk.supabase.co",SB_KEY="sb_publishable_h0h6-uE_0Z7mJTQfRugBcQ_FrS2HkIf";
 let SES="";try{SES=localStorage.getItem("elegible-sesion")||"";if(!SES){SES=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("elegible-sesion",SES)}}catch(e){SES="s"+Math.random().toString(36).slice(2,10)}
 /* Píxel de Meta (vacío = apagado). No se carga en enlaces con resultados, nombre o código, y nunca envía nombre, WhatsApp, respuestas ni puntaje */
@@ -305,29 +302,33 @@ const QN=["Constitución","Disciplinario","Función pública","Comportamental"];
 const qdes=QN.map((n,a)=>n+" "+qa[a]+"/"+qt[a]).join(", ");
 $("ctitle").textContent=sc>=85?"Vas muy bien: estás por encima del corte.":sc>=65?"Pasarías el corte, pero con poco margen.":"Hoy no alcanzarías el 65 eliminatorio.";
 $("cscore").textContent=sc;$("cnote").textContent="Acertaste "+ok+" de "+QUICK+". El puntaje cuenta solo las preguntas de conocimientos, que son las del 65; competencias comportamentales es otra prueba (20 %, clasificatoria). Es un puntaje inicial: con las 48 preguntas sabrás con precisión tu área más débil y tu zona real.";
-waqMsg=c=>"Hola Elegible, hice la versión rápida del diagnóstico Procuraduría (12 preguntas)."+(c?" Cargo: "+c+".":"")+" Mi puntaje inicial: "+sc+"/100. "+qdes+". Área a reforzar: "+QN[ql]+". Quiero saber cómo prepararme. Para seguir con las 36 preguntas: https://elegible.github.io/elegible/?c="+CODE+"&src=WA [fuente: "+(src||"directo")+"]";
-$("waq").href="https://wa.me/"+WA+"?text="+encodeURIComponent(waqMsg($("cargo").value));
+waqMsg=c=>"Hola Elegible, hice la versión rápida del diagnóstico Procuraduría (12 preguntas)."+(c?" Cargo: "+c+".":"")+(conv?" Convocatoria: "+conv+"-2026.":"")+" Mi puntaje inicial: "+sc+"/100. "+qdes+". Área a reforzar: "+QN[ql]+". Quiero saber cómo prepararme. Para seguir con las 36 preguntas: https://elegible.github.io/elegible/?c="+CODE+"&src=WA [fuente: "+(src||"directo")+"]";
+$("waq").href="https://wa.me/"+WA+"?text="+encodeURIComponent(waqMsg(cargo));
 $("start").parentElement.classList.add("hidden");$("quiz").classList.add("hidden");$("check").classList.remove("hidden");evento("checkpoint",{puntaje:sc});parcialApp(sc,QN.reduce((o,n,k)=>(qt[k]&&(o[n]=Math.round(qa[k]/qt[k]*100)),o),{}));window.scrollTo(0,0)}
 /* Si llegó desde la app (cuenta con correo), se guarda el puntaje inicial para mostrarlo allá con "Seguir con mi diagnóstico" */
 function parcialApp(sc,eje){try{const s=JSON.parse(localStorage.getItem("elegible-diag")||"null");if(!s||!s.correo||!CODE||localStorage.getItem("elegible-parcial")===CODE)return;localStorage.setItem("elegible-parcial",CODE);
 fetch(SB_URL+"/rest/v1/diagnosticos_parciales",{method:"POST",keepalive:true,headers:{apikey:SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({correo:s.correo,nombre:(s.nombre||"").slice(0,80)||null,puntaje:sc,puntaje_por_eje:eje,codigo:CODE})}).catch(()=>{})}catch(e){}}
 function clearProg(){CODE="";try{localStorage.removeItem(PROG);localStorage.removeItem("elegible-codigo")}catch(e){}}
 function arrancar(){$("start").parentElement.classList.add("hidden");$("quiz").classList.remove("hidden");const upd=()=>{$("timer").textContent="⏱ "+clock(Math.floor((Date.now()-t0)/1000))};upd();tick=setInterval(upd,1000);draw();window.scrollTo(0,0)}
-$("f").addEventListener("submit",e=>{e.preventDefault();nombre=$("nombre").value.trim();cargo=$("cargo").value;conv=$("conv").value.replace(/\D/g,"");if(!nombre||!cargo)return;try{localStorage.setItem("elegible-diag",JSON.stringify({nombre,cargo,conv}))}catch(e){}datosOk=true;$("check").classList.add("hidden");i=Math.max(i,QUICK);t0=Date.now()-pausa*1000;saveProg();evento("datos");arrancar()});
-$("go").addEventListener("click",()=>{clearProg();ans=Array(Q.length).fill(null);i=0;datosOk=false;t0=Date.now();evento("inicio");arrancar()});
-/* Primera pregunta en la portada: quien toca una opción ya empezó el diagnóstico */
-(function(){const t=$("teaser");if(!t)return;const q=Q[0];
-t.innerHTML='<p class="small muted" style="margin:0">Pregunta 1 de 12 · '+AREAS[q[0]]+' · responde aquí mismo</p><p class="q"></p>'+q[2].map((o,k)=>'<button type="button" class="opt" data-k="'+k+'"><span>'+"ABCD"[k]+'</span><div></div></button>').join("");
-t.querySelector(".q").textContent=q[1];
-[...t.querySelectorAll(".opt")].forEach(b=>{b.querySelector("div").textContent=q[2][+b.dataset.k];b.addEventListener("click",()=>{clearProg();ans=Array(Q.length).fill(null);ans[0]=+b.dataset.k;i=1;datosOk=false;t0=Date.now();evento("inicio",{pregunta:0});saveProg();arrancar()})});
-$("go").textContent="O empieza desde el inicio";$("go").classList.add("ghost");
+$("f").addEventListener("submit",e=>{e.preventDefault();nombre=$("nombre").value.trim();if(!nombre||!inscrito())return;recordar();datosOk=true;$("check").classList.add("hidden");i=Math.max(i,QUICK);t0=Date.now()-pausa*1000;saveProg();evento("datos");arrancar()});
+/* Inscripción obligatoria: sin cargo y convocatoria no empieza el diagnóstico (28 dic 2026) */
+function inscrito(){return !!cargo&&/^\d{1,3}$/.test(conv)}
+function recordar(){try{const d=JSON.parse(localStorage.getItem("elegible-diag")||"null")||{};localStorage.setItem("elegible-diag",JSON.stringify({...d,nombre:nombre||d.nombre||"",cargo:cargo,conv:conv}))}catch(e){}}
+let seguirLuego=null;
+function montarInsc(){let q=null;try{q=new URLSearchParams(location.search)}catch(e){}const uc=q&&(q.get("conv")||"").replace(/\D/g,"").slice(0,3),ud=q&&(q.get("cod")||"");
+Inscripcion.montar($("insc"),{conv:uc||conv,cod:ud||(cargo.match(/^[1-6][A-Z]{2}-\w{2}/)||[""])[0],
+elegida:d=>{cargo=d?d.cargo:"";conv=d?d.numero:"";$("go").disabled=!d;if(d){recordar();if(!hitos.insc){hitos.insc=1;evento("inscripcion")}}},
+noInscrito:no=>{$("noinsc").classList.toggle("hidden",!no);$("go").classList.toggle("hidden",no);if(no&&!hitos.noinsc){hitos.noinsc=1;evento("no_inscrito")}}})}
+function pedirInsc(fn){seguirLuego=fn;$("go").textContent="Seguir con mi diagnóstico";$("resume").classList.add("hidden");$("caja-insc").scrollIntoView({behavior:"smooth",block:"start"})}
+$("go").addEventListener("click",()=>{if(!inscrito())return;if(seguirLuego){const f=seguirLuego;seguirLuego=null;f();return}clearProg();ans=Array(Q.length).fill(null);i=0;datosOk=false;t0=Date.now();evento("inicio");arrancar()});
 /* Quien llega desde el anuncio ve el mismo gancho del reel */
-if(src==="ADS"){document.body.classList.add("ads");$("h1start").innerHTML='¿Eres 1 de 97<span class="dot">?</span>';$("pstart").textContent="Responde 12 preguntas y mira tu puntaje. Gratis y sin registro."}})();
+if(src==="ADS"){document.body.classList.add("ads");$("h1start").innerHTML='¿Eres 1 de 97<span class="dot">?</span>';$("pstart").textContent="Responde 12 preguntas y mira tu puntaje. Gratis para inscritos en el concurso."}
 let waqMsg=c=>"",quickSc=null;
-$("waq").addEventListener("click",()=>{$("waq").href="https://wa.me/"+WA+"?text="+encodeURIComponent(waqMsg($("cargo").value));evento("wa_rapido",{puntaje:quickSc,cargo:$("cargo").value||null})});
+$("waq").addEventListener("click",()=>{$("waq").href="https://wa.me/"+WA+"?text="+encodeURIComponent(waqMsg(cargo));evento("wa_rapido",{puntaje:quickSc,cargo:cargo||null})});
 let prog=null;try{prog=JSON.parse(localStorage.getItem(PROG)||"null")}catch(e){}
 if(prog&&prog.a){const n=Object.keys(prog.a).length;if(n>0&&n<Q.length&&Date.now()-prog.ts<14*864e5){$("resumetxt").textContent=(prog.nombre?prog.nombre+", llevas ":"Llevas ")+(!prog.d&&n<QUICK?n+" de "+QUICK+" preguntas de la versión rápida.":n+" de "+Q.length+" preguntas respondidas.")+" Puedes seguir donde ibas.";$("resume").classList.remove("hidden")}}
-$("resumego").addEventListener("click",()=>{nombre=prog.nombre||"";cargo=prog.cargo||"";conv=prog.conv||"";if(Array.isArray(prog.o)&&prog.o.length===Q.length){const pos={};prog.o.forEach((id,n)=>pos[id]=n);Q.sort((x,y)=>pos[x[5]]-pos[y[5]])}Q.forEach((q,k)=>{const v=prog.a[q[5]];if(v!=null)ans[k]=q[2].indexOf(q[6][v])});datosOk=!!prog.d;const f=ans.indexOf(null);i=f<0?Q.length-1:f;t0=Date.now()-(prog.el||0)*1000;evento("reanuda",{pregunta:i+1});if(!datosOk&&i>=QUICK){i=QUICK-1;checkpoint()}else arrancar()});
+function reanudar(){nombre=prog.nombre||nombre;if(!inscrito()){cargo=prog.cargo||cargo;conv=/^\d{1,3}$/.test(prog.conv||"")?prog.conv:conv}if(!inscrito()){montarInsc();pedirInsc(reanudar);return}if(Array.isArray(prog.o)&&prog.o.length===Q.length){const pos={};prog.o.forEach((id,n)=>pos[id]=n);Q.sort((x,y)=>pos[x[5]]-pos[y[5]])}Q.forEach((q,k)=>{const v=prog.a[q[5]];if(v!=null)ans[k]=q[2].indexOf(q[6][v])});datosOk=!!prog.d;const f=ans.indexOf(null);i=f<0?Q.length-1:f;t0=Date.now()-(prog.el||0)*1000;evento("reanuda",{pregunta:i+1});if(!datosOk&&i>=QUICK){i=QUICK-1;checkpoint()}else arrancar()}
+$("resumego").addEventListener("click",reanudar);
 /* ?c=CODIGO: recupera el avance guardado, aunque se abra en otro navegador */
 (function(){let c="";try{c=(new URLSearchParams(location.search).get("c")||"").toLowerCase().replace(/[^a-z0-9]/g,"")}catch(e){}if(c.length<8)return;
 fetch(SB_URL+"/rest/v1/rpc/leer_progreso",{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_codigo:c})}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.a)return;const n=Object.keys(d.a).length;if(!n||n>=Q.length)return;d.ts=Date.now();prog=d;CODE=c;try{localStorage.setItem(PROG,JSON.stringify(d));localStorage.setItem("elegible-codigo",c)}catch(e){}
@@ -383,7 +384,7 @@ ultimo={sc:sc,per:per,tot:tot,CORTO:CORTO};
 if(revision){document.querySelector("#res details").open=true}
 window.scrollTo(0,0)}
 (function(){try{const p=new URLSearchParams(location.search),r=p.get("r");if(!r||r.length!==Q.length||!/^[0-3x]+$/.test(r))return;revision=true;nombre=(p.get("n")||"Aspirante").slice(0,40);dur=parseInt(p.get("t"),10)||0;cargo=(p.get("c")||"").slice(0,80);Q.forEach((q,k)=>{const ch=r[q[5]];ans[k]=ch==="x"?null:q[2].indexOf(q[6][+ch])});$("start").parentElement.classList.add("hidden");result()}catch(e){console.warn(e)}})();
-if(!revision)evento("visita");
+if(!revision){evento("visita");montarInsc()}
 }
 </script>
 </body>
