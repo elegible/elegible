@@ -64,17 +64,8 @@ input,select{min-height:48px;padding:0 12px;border-radius:10px;border:1.5px soli
     <button class="btn" type="button" id="resumego" style="width:100%">Continuar donde iba</button>
     <button type="button" id="resumenew" style="background:none;border:0;color:var(--pen);text-decoration:underline;margin-top:10px;cursor:pointer;font-size:14px">Empezar de nuevo</button>
   </div>
-  <div class="teaser" id="caja-insc">
-    <p style="margin:0 0 4px;font-weight:600">Primero, tu inscripción<span class="dot">.</span></p>
-    <p class="small" style="margin:0 0 14px">El diagnóstico y la Semana 1 son gratis para quienes ya están inscritos en el concurso. Con tu cargo y tu convocatoria preparamos tu plan.</p>
-    <div id="insc"></div>
-    <div id="noinsc" class="hidden" style="margin-top:14px">
-      <p class="small" style="margin:0 0 12px">Las inscripciones de este concurso cerraron el 18 de septiembre de 2026 y este diagnóstico es para inscritos. Si quieres, te avisamos cuando abra un nuevo concurso.</p>
-      <a class="btn ghost" id="wanoinsc" target="_blank" rel="noopener" style="width:100%" href="https://wa.me/573001387025?text=Hola%20Elegible%2C%20no%20estoy%20inscrito%20en%20el%20concurso.%20Quiero%20que%20me%20avisen%20cuando%20abra%20uno%20nuevo.">Avísenme del próximo concurso</a>
-    </div>
-  </div>
-  <button class="btn" type="button" id="go" disabled style="width:100%;margin:4px 0 6px">Empezar gratis: 12 preguntas</button>
-  <p class="small muted" style="margin:0 0 22px">Sin pago ni contraseña. Tu avance se guarda en este celular. Medimos nuestros anuncios con el píxel de Meta: <a href="privacidad.html" target="_blank" rel="noopener">privacidad</a>.</p>
+  <button class="btn" type="button" id="go" style="width:100%;margin:4px 0 6px">Empezar gratis: 12 preguntas</button>
+  <p class="small muted" style="margin:0 0 22px">Empiezas sin registrarte. Tu avance se guarda en este celular. Medimos nuestros anuncios con el píxel de Meta: <a href="privacidad.html" target="_blank" rel="noopener">privacidad</a>.</p>
 
   <div class="sheet" id="sheet0" aria-hidden="true"></div>
   <ul class="facts">
@@ -102,13 +93,35 @@ input,select{min-height:48px;padding:0 12px;border-radius:10px;border:1.5px soli
   <h2 id="ctitle"></h2>
   <div class="score"><b id="cscore"></b><span class="muted">de 100</span></div>
   <p class="small" id="cnote" style="margin:0 0 18px"></p>
-  <p style="margin:0 0 12px">Para ver tu desglose por área y tu plan de estudio, completa las 36 preguntas restantes (unos 35 minutos). Puedes pausar y seguir después.</p>
-  <form id="f">
-    <label>Tu nombre<input id="nombre" autocomplete="given-name" required maxlength="40"></label>
-    <button class="btn" type="submit" style="width:100%">Seguir con las 36 preguntas restantes</button>
+  <form id="f" novalidate>
+    <h2 style="margin:0">Guarda tu avance y mira tus errores<span class="dot">.</span></h2>
+    <label>Tu nombre<input id="nombre" autocomplete="given-name" maxlength="40"></label>
+    <label>Tu WhatsApp<input id="k-wa" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="300 123 4567"></label>
+    <label>Tu correo<input id="k-correo" type="email" autocomplete="email" maxlength="150" placeholder="nombre@correo.com"></label>
+  <div class="teaser" id="caja-insc">
+    <p style="margin:0 0 4px;font-weight:600">Tu inscripción<span class="dot">.</span></p>
+    <p class="small" style="margin:0 0 14px">El diagnóstico completo y la Semana 1 son gratis para quienes ya están inscritos en el concurso.</p>
+    <div id="insc"></div>
+    <div id="noinsc" class="hidden" style="margin-top:14px">
+      <p class="small" style="margin:0 0 12px">Las inscripciones de este concurso cerraron el 18 de septiembre de 2026 y este diagnóstico es para inscritos. Si quieres, te avisamos cuando abra un nuevo concurso.</p>
+      <a class="btn ghost" id="wanoinsc" target="_blank" rel="noopener" style="width:100%" href="https://wa.me/573001387025?text=Hola%20Elegible%2C%20no%20estoy%20inscrito%20en%20el%20concurso.%20Quiero%20que%20me%20avisen%20cuando%20abra%20uno%20nuevo.">Avísenme del próximo concurso</a>
+    </div>
+  </div>
+    <div id="k-permisos" style="display:grid;gap:14px">
+    <label class="check"><input type="checkbox" id="k-ok"><span>Autorizo a Elegible a tratar mis datos para enviarme mi resultado y mi plan de estudio, según la Ley 1581 de 2012 y la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>. Puedo pedir que los borren en cualquier momento escribiendo al WhatsApp 300 138 7025.</span></label>
+    <label class="check"><input type="checkbox" id="k-okwa"><span>Quiero recibir por WhatsApp recordatorios y novedades del concurso.</span></label>
+    </div>
+    <p class="err hidden" id="k-err" role="alert"></p>
+    <button class="btn" type="submit" id="k-go" style="width:100%">Guardar y ver mis errores</button>
   </form>
-  <a class="btn ghost" id="waq" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:12px">Prefiero recibir este puntaje por WhatsApp</a>
-  <p class="muted small" style="margin:8px 0 0;text-align:center">Al escribirnos por WhatsApp, autorizas el tratamiento de tus datos según la Ley 1581 de 2012 y la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</p>
+  <section id="k-rev" class="hidden" tabindex="-1" style="outline:0">
+    <h2 id="k-tit"></h2>
+    <ol class="rev" id="k-lista"></ol>
+    <p style="margin:18px 0 12px">Para ver tu desglose por área y tu plan de estudio, completa las 36 preguntas restantes (unos 35 minutos). Puedes pausar y seguir después.</p>
+    <button class="btn" type="button" id="k-seguir" style="width:100%">Seguir con las 36 preguntas restantes</button>
+  </section>
+  <a class="btn ghost" id="waq" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:12px;text-align:center">Prefiero recibir este puntaje por WhatsApp</a>
+  <p class="muted small" id="waq-nota" style="margin:8px 0 0;text-align:center">Al escribirnos por WhatsApp, autorizas el tratamiento de tus datos según la Ley 1581 de 2012 y la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</p>
 </main>
 
 <main class="wrap hidden" id="quiz">
@@ -304,30 +317,47 @@ $("ctitle").textContent=sc>=85?"Vas muy bien: estás por encima del corte.":sc>=
 $("cscore").textContent=sc;$("cnote").textContent="Acertaste "+ok+" de "+QUICK+". El puntaje cuenta solo las preguntas de conocimientos, que son las del 65; competencias comportamentales es otra prueba (20 %, clasificatoria). Es un puntaje inicial: con las 48 preguntas sabrás con precisión tu área más débil y tu zona real.";
 waqMsg=c=>"Hola Elegible, hice la versión rápida del diagnóstico Procuraduría (12 preguntas)."+(c?" Cargo: "+c+".":"")+(conv?" Convocatoria: "+conv+"-2026.":"")+" Mi puntaje inicial: "+sc+"/100. "+qdes+". Área a reforzar: "+QN[ql]+". Quiero saber cómo prepararme. Para seguir con las 36 preguntas: https://elegible.github.io/elegible/?c="+CODE+"&src=WA [fuente: "+(src||"directo")+"]";
 $("waq").href="https://wa.me/"+WA+"?text="+encodeURIComponent(waqMsg(cargo));
-$("start").parentElement.classList.add("hidden");$("quiz").classList.add("hidden");$("check").classList.remove("hidden");evento("checkpoint",{puntaje:sc});parcialApp(sc,QN.reduce((o,n,k)=>(qt[k]&&(o[n]=Math.round(qa[k]/qt[k]*100)),o),{}));window.scrollTo(0,0)}
+$("start").parentElement.classList.add("hidden");$("quiz").classList.add("hidden");$("check").classList.remove("hidden");evento("checkpoint",{puntaje:sc});ejeQ=QN.reduce((o,n,k)=>(qt[k]&&(o[n]=Math.round(qa[k]/qt[k]*100)),o),{});parcialApp(sc,ejeQ);prepararDatos();window.scrollTo(0,0)}
 /* Si llegó desde la app (cuenta con correo), se guarda el puntaje inicial para mostrarlo allá con "Seguir con mi diagnóstico" */
 function parcialApp(sc,eje){try{const s=JSON.parse(localStorage.getItem("elegible-diag")||"null");if(!s||!s.correo||!CODE||localStorage.getItem("elegible-parcial")===CODE)return;localStorage.setItem("elegible-parcial",CODE);
 fetch(SB_URL+"/rest/v1/diagnosticos_parciales",{method:"POST",keepalive:true,headers:{apikey:SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({correo:s.correo,nombre:(s.nombre||"").slice(0,80)||null,puntaje:sc,puntaje_por_eje:eje,codigo:CODE})}).catch(()=>{})}catch(e){}}
 function clearProg(){CODE="";try{localStorage.removeItem(PROG);localStorage.removeItem("elegible-codigo")}catch(e){}}
 function arrancar(){$("start").parentElement.classList.add("hidden");$("quiz").classList.remove("hidden");const upd=()=>{$("timer").textContent="⏱ "+clock(Math.floor((Date.now()-t0)/1000))};upd();tick=setInterval(upd,1000);draw();window.scrollTo(0,0)}
-$("f").addEventListener("submit",e=>{e.preventDefault();nombre=$("nombre").value.trim();if(!nombre||!inscrito())return;recordar();datosOk=true;$("check").classList.add("hidden");i=Math.max(i,QUICK);t0=Date.now()-pausa*1000;saveProg();evento("datos");arrancar()});
-/* Inscripción obligatoria: sin cargo y convocatoria no empieza el diagnóstico (28 dic 2026) */
+/* Contacto: se pide una sola vez, después de las 12 primeras preguntas */
+let K={};try{const s=JSON.parse(localStorage.getItem("elegible-diag")||"null")||{};K={wa:s.wa||"",correo:s.correo||"",ok:!!s.okdatos,okwa:!!s.okwa}}catch(e){}
+const kListo=()=>!!nombre&&/^3\d{9}$/.test(K.wa)&&K.ok&&inscrito();
+function kError(m){$("k-err").textContent=m;$("k-err").classList.toggle("hidden",!m)}
+function prepararDatos(){$("nombre").value=nombre;$("k-wa").value=K.wa;$("k-correo").value=K.correo;$("k-permisos").classList.toggle("hidden",K.ok);
+if(kListo()){misErrores();return}$("f").classList.remove("hidden");$("k-rev").classList.add("hidden");montarInsc()}
+function misErrores(){$("f").classList.add("hidden");$("waq").classList.add("hidden");$("waq-nota").classList.add("hidden");const L=$("k-lista");L.innerHTML="";let n=0;
+for(let k=0;k<QUICK;k++){const q=Q[k];if(ans[k]===q[3])continue;n++;const li=document.createElement("li"),p=(t,e,c)=>{const x=document.createElement(e||"p");x.textContent=t;x.style.margin="0 0 4px";if(c)x.className=c;li.appendChild(x)};p(q[1],"p");p("Elegiste: "+q[2][ans[k]],"p","small muted");p("Mejor respuesta: "+q[2][q[3]],"b");p(textoExp(q),"p","small");L.appendChild(li)}
+$("k-tit").textContent=n?(n===1?"Fallaste 1 pregunta":"Fallaste "+n+" preguntas"):"No fallaste ninguna";$("k-rev").classList.remove("hidden")}
+/* Las explicaciones citan "la opción 2" del banco; aquí las opciones salen mezcladas y se cita su texto */
+function textoExp(q){return q[4].replace(/(?:La |la )?[Oo]pci[oó]n ([1-4])/g,(m,n)=>"«"+q[6][n-1]+"»").replace(/([;,.]) [Ll]a ([1-4])(?= )/g,(m,s,n)=>s+" «"+q[6][n-1]+"»")}
+$("f").addEventListener("input",()=>kError(""));
+$("f").addEventListener("submit",e=>{e.preventDefault();const nom=$("nombre").value.trim(),w=$("k-wa").value.replace(/\D/g,""),c=$("k-correo").value.trim().toLowerCase();
+if(!nom)return kError("Escribe tu nombre.");if(!/^3\d{9}$/.test(w))return kError("Escribe tu número de celular de 10 dígitos, sin +57 (ej. 3001234567).");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c))return kError("Escribe un correo válido.");
+if(!inscrito())return kError("Elige tu cargo y tu convocatoria.");if(!K.ok&&!$("k-ok").checked)return kError("Para continuar, autoriza el tratamiento de tus datos.");
+nombre=nom;K={wa:w,correo:c,ok:true,okwa:K.ok?K.okwa:$("k-okwa").checked};try{localStorage.setItem("elegible-diag",JSON.stringify({nombre,cargo,conv,wa:w,correo:c,okdatos:true,okwa:K.okwa}))}catch(e){}
+saveProg();evento("contacto",{puntaje:quickSc});guardarContacto();if(ejeQ)parcialApp(quickSc,ejeQ);misErrores();$("k-rev").focus({preventScroll:true});$("k-rev").scrollIntoView({block:"start"})});
+/* Contacto de quien llega a la pregunta 12 aunque no termine las 48 (tabla contactos_parciales) */
+function guardarContacto(){try{fetch(SB_URL+"/rest/v1/contactos_parciales",{method:"POST",keepalive:true,headers:{apikey:SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({convocatoria_id:"procuraduria",nombre:nombre,whatsapp:"57"+K.wa,correo:K.correo,cargo:cargo.slice(0,160),numero_convocatoria:conv,puntaje:quickSc,acepta_datos:true,acepta_whatsapp:K.okwa,src:src.slice(0,40)||null})}).catch(()=>{})}catch(e){}}
+$("k-seguir").addEventListener("click",()=>{datosOk=true;$("check").classList.add("hidden");i=Math.max(i,QUICK);t0=Date.now()-pausa*1000;saveProg();evento("datos");arrancar()});
+/* Las 12 primeras preguntas son abiertas; para ver los errores y seguir se piden los datos, el cargo y la convocatoria (28 dic 2026) */
 function inscrito(){return !!cargo&&/^\d{1,3}$/.test(conv)}
 function recordar(){try{const d=JSON.parse(localStorage.getItem("elegible-diag")||"null")||{};localStorage.setItem("elegible-diag",JSON.stringify({...d,nombre:nombre||d.nombre||"",cargo:cargo,conv:conv}))}catch(e){}}
-let seguirLuego=null;
 function montarInsc(){let q=null;try{q=new URLSearchParams(location.search)}catch(e){}const uc=q&&(q.get("conv")||"").replace(/\D/g,"").slice(0,3),ud=q&&(q.get("cod")||"");
 Inscripcion.montar($("insc"),{conv:uc||conv,cod:ud||(cargo.match(/^[1-6][A-Z]{2}-\w{2}/)||[""])[0],
-elegida:d=>{cargo=d?d.cargo:"";conv=d?d.numero:"";$("go").disabled=!d;if(d){recordar();if(!hitos.insc){hitos.insc=1;evento("inscripcion")}}},
-noInscrito:no=>{$("noinsc").classList.toggle("hidden",!no);$("go").classList.toggle("hidden",no);if(no&&!hitos.noinsc){hitos.noinsc=1;evento("no_inscrito")}}})}
-function pedirInsc(fn){seguirLuego=fn;$("go").textContent="Seguir con mi diagnóstico";$("resume").classList.add("hidden");$("caja-insc").scrollIntoView({behavior:"smooth",block:"start"})}
-$("go").addEventListener("click",()=>{if(!inscrito())return;if(seguirLuego){const f=seguirLuego;seguirLuego=null;f();return}clearProg();ans=Array(Q.length).fill(null);i=0;datosOk=false;t0=Date.now();evento("inicio");arrancar()});
+elegida:d=>{cargo=d?d.cargo:"";conv=d?d.numero:"";if(d){recordar();if(!hitos.insc){hitos.insc=1;evento("inscripcion")}}},
+noInscrito:no=>{$("noinsc").classList.toggle("hidden",!no);$("k-go").classList.toggle("hidden",no);if(no&&!hitos.noinsc){hitos.noinsc=1;evento("no_inscrito")}}})}
+$("go").addEventListener("click",()=>{clearProg();ans=Array(Q.length).fill(null);i=0;datosOk=false;t0=Date.now();evento("inicio");arrancar()});
 /* Quien llega desde el anuncio ve el mismo gancho del reel */
-if(src==="ADS"){document.body.classList.add("ads");$("h1start").innerHTML='¿Eres 1 de 97<span class="dot">?</span>';$("pstart").textContent="Responde 12 preguntas y mira tu puntaje. Gratis para inscritos en el concurso."}
-let waqMsg=c=>"",quickSc=null;
+if(src==="ADS"){document.body.classList.add("ads");$("h1start").innerHTML='¿Eres 1 de 97<span class="dot">?</span>';$("pstart").textContent="Responde 12 preguntas y mira tu puntaje. Empiezas sin registrarte."}
+let waqMsg=c=>"",quickSc=null,ejeQ=null;
 $("waq").addEventListener("click",()=>{$("waq").href="https://wa.me/"+WA+"?text="+encodeURIComponent(waqMsg(cargo));evento("wa_rapido",{puntaje:quickSc,cargo:cargo||null})});
 let prog=null;try{prog=JSON.parse(localStorage.getItem(PROG)||"null")}catch(e){}
 if(prog&&prog.a){const n=Object.keys(prog.a).length;if(n>0&&n<Q.length&&Date.now()-prog.ts<14*864e5){$("resumetxt").textContent=(prog.nombre?prog.nombre+", llevas ":"Llevas ")+(!prog.d&&n<QUICK?n+" de "+QUICK+" preguntas de la versión rápida.":n+" de "+Q.length+" preguntas respondidas.")+" Puedes seguir donde ibas.";$("resume").classList.remove("hidden")}}
-function reanudar(){nombre=prog.nombre||nombre;if(!inscrito()){cargo=prog.cargo||cargo;conv=/^\d{1,3}$/.test(prog.conv||"")?prog.conv:conv}if(!inscrito()){montarInsc();pedirInsc(reanudar);return}if(Array.isArray(prog.o)&&prog.o.length===Q.length){const pos={};prog.o.forEach((id,n)=>pos[id]=n);Q.sort((x,y)=>pos[x[5]]-pos[y[5]])}Q.forEach((q,k)=>{const v=prog.a[q[5]];if(v!=null)ans[k]=q[2].indexOf(q[6][v])});datosOk=!!prog.d;const f=ans.indexOf(null);i=f<0?Q.length-1:f;t0=Date.now()-(prog.el||0)*1000;evento("reanuda",{pregunta:i+1});if(!datosOk&&i>=QUICK){i=QUICK-1;checkpoint()}else arrancar()}
+function reanudar(){nombre=prog.nombre||nombre;if(!inscrito()){cargo=prog.cargo||cargo;conv=/^\d{1,3}$/.test(prog.conv||"")?prog.conv:conv}if(Array.isArray(prog.o)&&prog.o.length===Q.length){const pos={};prog.o.forEach((id,n)=>pos[id]=n);Q.sort((x,y)=>pos[x[5]]-pos[y[5]])}Q.forEach((q,k)=>{const v=prog.a[q[5]];if(v!=null)ans[k]=q[2].indexOf(q[6][v])});datosOk=!!prog.d;const f=ans.indexOf(null);i=f<0?Q.length-1:f;t0=Date.now()-(prog.el||0)*1000;evento("reanuda",{pregunta:i+1});if(!datosOk&&i>=QUICK){i=QUICK-1;checkpoint()}else arrancar()}
 $("resumego").addEventListener("click",reanudar);
 /* ?c=CODIGO: recupera el avance guardado, aunque se abra en otro navegador */
 (function(){let c="";try{c=(new URLSearchParams(location.search).get("c")||"").toLowerCase().replace(/[^a-z0-9]/g,"")}catch(e){}if(c.length<8)return;
@@ -339,7 +369,7 @@ $("opts").innerHTML=q[2].map((o,k)=>'<button type="button" class="opt" data-k="'
 [...$("opts").children].forEach((b,k)=>{b.querySelector("div").textContent=q[2][k];b.addEventListener("click",()=>{ans[i]=k;saveProg();draw()})});
 $("prev").style.visibility=i?"visible":"hidden";$("next").disabled=ans[i]===null;$("next").textContent=i===Q.length-1?"Ver mi resultado":(!datosOk&&i===QUICK-1?"Ver mi puntaje inicial":"Siguiente");sheet($("sheet1"),"quiz")}
 $("prev").addEventListener("click",()=>{if(i>0){i--;draw()}});
-$("next").addEventListener("click",()=>{if(ans[i]===null)return;saveProg();if(!datosOk&&i===QUICK-1){checkpoint();return}if(i<Q.length-1){i++;if((i===12||i===24||i===36)&&!hitos[i]){hitos[i]=1;evento("avance",{pregunta:i})}draw();window.scrollTo(0,0)}else{clearInterval(tick);dur=Math.floor((Date.now()-t0)/1000);$("quiz").classList.add("hidden");clearProg();result();parcial(true);evento("fin_preguntas",{puntaje:ultimo.sc});try{const s=JSON.parse(localStorage.getItem("elegible-diag")||"null");if(s){$("wanum").value=s.wa||"";$("correo").value=s.correo||""}}catch(e){}window.scrollTo(0,0)}});
+$("next").addEventListener("click",()=>{if(ans[i]===null)return;saveProg();if(!datosOk&&i===QUICK-1){checkpoint();return}if(i<Q.length-1){i++;if((i===12||i===24||i===36)&&!hitos[i]){hitos[i]=1;evento("avance",{pregunta:i})}draw();window.scrollTo(0,0)}else{clearInterval(tick);dur=Math.floor((Date.now()-t0)/1000);$("quiz").classList.add("hidden");clearProg();result();parcial(true);evento("fin_preguntas",{puntaje:ultimo.sc});if(kListo()){wanum=K.wa;correo=K.correo;okwa=K.okwa;parcial(false);guardar(ultimo.sc,ultimo.per,ultimo.tot,ultimo.CORTO);window.scrollTo(0,0);return}try{const s=JSON.parse(localStorage.getItem("elegible-diag")||"null");if(s){$("wanum").value=s.wa||"";$("correo").value=s.correo||""}}catch(e){}window.scrollTo(0,0)}});
 let wanum="",correo="",okwa=false,revision=false,guardado=false,ultimo=null;
 (function(){const c=$("contact");c.classList.remove("wrap");c.style.margin="8px 0 24px";$("rzone").after(c)})();
 function parcial(on){["sheet2","leyenda","rows","offer"].forEach(id=>$(id).classList.toggle("hidden",on));document.querySelector("#res .cta").classList.toggle("hidden",on);document.querySelector("#res details").classList.toggle("hidden",on);$("contact").classList.toggle("hidden",!on)}
@@ -347,7 +377,7 @@ function parcial(on){["sheet2","leyenda","rows","offer"].forEach(id=>$(id).class
 $("fc").addEventListener("submit",e=>{e.preventDefault();const w=$("wanum").value.replace(/\D/g,""),c=$("correo").value.trim();let m="";
 if(!/^3\d{9}$/.test(w))m="Escribe tu número de celular de 10 dígitos, sin +57 (ej. 3001234567).";else if(c&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c))m="Revisa tu correo o déjalo vacío.";else if(!$("okdatos").checked)m="Para continuar, autoriza el tratamiento de tus datos.";
 if(m){$("cerr").textContent=m;$("cerr").classList.remove("hidden");return}
-wanum=w;correo=c;okwa=$("okwa").checked;try{localStorage.setItem("elegible-diag",JSON.stringify({nombre,cargo,conv,wa:w,correo:c}))}catch(e){}
+wanum=w;correo=c;okwa=$("okwa").checked;try{localStorage.setItem("elegible-diag",JSON.stringify({nombre,cargo,conv,wa:w,correo:c,okdatos:true,okwa}))}catch(e){}
 parcial(false);evento("contacto",{puntaje:ultimo.sc});guardar(ultimo.sc,ultimo.per,ultimo.tot,ultimo.CORTO);$("rows").scrollIntoView({behavior:"smooth",block:"start"})});
 function volverApp(s){try{if(document.getElementById("volver-app"))return;const deApp=/^app/.test(s||"");const a=document.createElement("a");a.id="volver-app";a.href="https://elegible.github.io/app/?src="+(deApp?(s||"app"):"diag-"+((s||"directo").slice(0,14)));a.textContent=deApp?"Volver a la app: ver mi resultado y mi Semana 1 gratis":"Gratis: entra a la app y empieza tu Semana 1 de práctica";a.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:block;text-align:center;background:#1d5e4a;color:#fff;font:600 16px/1.3 system-ui,sans-serif;padding:16px;border-radius:12px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)";document.body.appendChild(a);document.body.style.paddingBottom="90px"}catch(e){}}
 function marcarPendiente(fila){try{const id=(self.crypto&&crypto.randomUUID)?crypto.randomUUID():null;if(!id)return;fila.id=id;localStorage.setItem("elegible-diag-pendiente",JSON.stringify({id:id,conv:fila.convocatoria_id,ts:Date.now()}))}catch(e){}}
@@ -384,7 +414,10 @@ ultimo={sc:sc,per:per,tot:tot,CORTO:CORTO};
 if(revision){document.querySelector("#res details").open=true}
 window.scrollTo(0,0)}
 (function(){try{const p=new URLSearchParams(location.search),r=p.get("r");if(!r||r.length!==Q.length||!/^[0-3x]+$/.test(r))return;revision=true;nombre=(p.get("n")||"Aspirante").slice(0,40);dur=parseInt(p.get("t"),10)||0;cargo=(p.get("c")||"").slice(0,80);Q.forEach((q,k)=>{const ch=r[q[5]];ans[k]=ch==="x"?null:q[2].indexOf(q[6][+ch])});$("start").parentElement.classList.add("hidden");result()}catch(e){console.warn(e)}})();
-if(!revision){evento("visita");montarInsc()}
+/* ?p1=N: la primera pregunta ya se respondió en la portada de la app. Si hay un diagnóstico a medias, se sigue ese */
+if(!revision){evento("visita");(function(){let v=null;try{const u=new URL(location.href),x=u.searchParams.get("p1");if(!/^[0-3]$/.test(x||""))return;v=+x;u.searchParams.delete("p1");history.replaceState(null,"",u)}catch(e){return}
+if(!$("resume").classList.contains("hidden")&&prog){reanudar();return}
+if(Q[0][5]!==PRIMERA)return;clearProg();ans=Array(Q.length).fill(null);ans[0]=Q[0][2].indexOf(Q[0][6][v]);i=1;datosOk=false;t0=Date.now();evento("inicio");saveProg();arrancar()})()}
 }
 </script>
 </body>
