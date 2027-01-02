@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elegible · ¿Cómo te iría hoy en la prueba?</title>
+<meta name="description" content="Responde 6 preguntas gratis y recibe tu primer resultado por WhatsApp.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:site_name" content="Elegible">
+<meta property="og:title" content="¿Cómo te iría hoy en la prueba?"><meta property="og:description" content="6 preguntas, unos 4 minutos, gratis. Recibe tu resultado por WhatsApp.">
+<meta property="og:image" content="https://elegible.github.io/app/compartir.jpg">
+<meta name="theme-color" content="#1d5e4a">
+<link rel="icon" href="/app/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#0f1f1a);--ink:light-dark(#17322a,#eef1ea);--soft:light-dark(#5d6b65,#a7b6af);--line:light-dark(#e2ddd1,#28443a);--pen:light-dark(#1d5e4a,#6fcaa6);--penbg:light-dark(#e6efe9,#173a2f);--dot:#f2b84b;--ok:light-dark(#1d5e4a,#6fcaa6);--bad:light-dark(#b42318,#ff8a80);--card:light-dark(#fffdf8,#142a23);--onpen:light-dark(#ffffff,#0f1f1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--pen);line-height:1.12;text-wrap:balance;margin:0 0 10px;outline:0}h1{font-size:30px}p{margin:0 0 14px}
+button,input{font:inherit;font-size:16px}.dot{color:var(--dot)}.muted{color:var(--soft)}.small{font-size:14px}.hidden{display:none!important}a{color:var(--pen)}
+main{max-width:480px;margin:0 auto;padding:22px 18px 44px}.brand{display:inline-block;font:400 26px/1.2 "Young Serif",Georgia,serif;color:var(--pen);margin:0 0 22px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:8px 20px;border-radius:12px;border:0;background:var(--pen);color:var(--onpen);font-weight:700;cursor:pointer;text-align:center;text-decoration:none}.btn[disabled]{opacity:.6}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--dot);outline-offset:2px}
+.tar{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:18px;margin:0 0 12px;cursor:pointer;text-decoration:none}.tar b{display:block;font:400 21px/1.2 "Young Serif",Georgia,serif;color:var(--pen)}.tar span{display:block;margin-top:4px;font-size:15px;color:var(--soft)}
+.bar{height:6px;border-radius:6px;background:var(--line);margin:8px 0 20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pen);border-radius:6px}
+.q{font-size:18px;font-weight:600;line-height:1.4}
+.op{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:13px 15px;margin:0 0 10px;min-height:52px;cursor:pointer;line-height:1.4}.op.on{border-color:var(--pen);background:var(--penbg)}
+label.c{display:grid;gap:6px;font-weight:600;margin:0 0 14px}input[type=tel]{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:10px;padding:0 13px;background:var(--card);color:var(--ink);font-size:18px}
+.chk{display:flex;gap:11px;align-items:flex-start;font-size:14px;margin:0 0 16px}.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--pen)}
+.err{color:var(--bad);font-weight:600;font-size:15px}.pie{margin:34px 0 0;font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<main><a class="brand" href="./" style="text-decoration:none" aria-label="Elegible, inicio">Elegible<span class="dot">.</span></a><div id="v"><p class="muted">Cargando…</p></div>
+<p class="pie">Elegible es un servicio privado de preparación. No está afiliado a la Procuraduría, al Icfes ni a la CNSC.<br><a href="../privacidad.html">Política de privacidad</a> · <a href="/app/?src=app">Ya tengo cuenta</a></p></main>
+<noscript>Para responder las preguntas, activa JavaScript en tu navegador.</noscript>
+<script type="module">
+import { PREGUNTAS as Q } from './preguntas.js?v=1';
+const SB = 'https://wveuoziiscxvokplnvjk.supabase.co', LL = 'sb_publishable_h0h6-uE_0Z7mJTQfRugBcQ_FrS2HkIf', BOT = '573001387025';
+const V = document.getElementById('v'), $ = i => document.getElementById(i), esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const qs = new URLSearchParams(location.search), src = (qs.get('src') || '').replace(/[^\w-]/g, '').slice(0, 20), vivo = location.hostname === 'elegible.github.io';
+let ses; try { ses = sessionStorage.getItem('elegible-gratis'); } catch (e) {}
+if (!ses) { ses = 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); try { sessionStorage.setItem('elegible-gratis', ses); } catch (e) {} }
+// Píxel de Meta: nunca envía celular, respuestas ni resultado
+const PIXEL="1545148897459845";
+let pixelOn=false;
+function iniciarPixel(){try{const p=new URLSearchParams(location.search);if(!/^\d{10,20}$/.test(PIXEL)||p.has("r")||p.has("n")||p.has("c"))return;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq("set","autoConfig",false,PIXEL);fbq("init",PIXEL);fbq("track","PageView");pixelOn=true}catch(e){}}
+if (vivo) iniciarPixel();
+const FB = { e_inicio: 'StartTrial', e_seis: 'CompleteRegistration', e_celular: 'Lead', e_wa: 'Contact' }, vistos = new Set();
+function medir(tipo) {   // pasos anónimos: no llevan celular ni respuestas
+  if (vistos.has(tipo)) return; vistos.add(tipo);
+  if (!vivo) return;
+  if (pixelOn && FB[tipo]) try { fbq('track', FB[tipo]); } catch (e) {}
+  try { fetch(SB + '/rest/v1/eventos', { method: 'POST', keepalive: true, headers: { apikey: LL, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ sesion: ses, tipo, src: src || null }) }).catch(() => {}); } catch (e) {}
+}
+async function rpc(f, b) {
+  const r = await fetch(SB + '/rest/v1/rpc/' + f, { method: 'POST', headers: { apikey: LL, 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
+  if (!r.ok) throw new Error(r.status); return r.json();
+}
+let resp = [], orden = Q.map(() => mezcla()), codigo = null;
+function mezcla() { const a = [0, 1, 2, 3]; for (let j = 3; j > 0; j--) { const r = Math.floor(Math.random() * (j + 1)); [a[j], a[r]] = [a[r], a[j]]; } return a; }
+const GUARDA = 'elegible-gratis-pgn';
+const recordar = () => { try { localStorage.setItem(GUARDA, JSON.stringify({ resp, codigo, f: Date.now() })); } catch (e) {} };
+function ver(html, foco) { V.innerHTML = html; window.scrollTo(0, 0); if (foco) { const h = V.querySelector('h1,.q'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } }
+
+function tarjetas(foco) {
+  ver(`<h1>¿Para qué te preparas<span class="dot">?</span></h1><p class="muted">Elige tu prueba y mira gratis cómo vas.</p>
+    <button class="tar" id="t1"><b>Procuraduría</b><span>Para inscritos en el concurso de méritos. 6 preguntas.</span></button>
+    <a class="tar" href="/icfes/?src=${encodeURIComponent(('gratis' + (src ? '-' + src : '')).slice(0, 20))}"><b>Saber 11</b><span>Para la prueba de abril o de agosto.</span></a>
+    <button class="tar" id="t3"><b>Concurso docente</b><span>Próximamente. Te avisamos cuando abra.</span></button>`, foco);
+  $('t1').onclick = () => pregunta(0, true); $('t3').onclick = docentes;
+}
+function pregunta(n, foco) {
+  const q = Q[n];
+  ver((n ? '' : `<h1>¿Cómo te iría hoy en la prueba de la Procuraduría?</h1><p class="muted">6 preguntas, unos 4 minutos. Gratis.</p>`) +
+    `<p class="small muted" style="margin:0">Pregunta ${n + 1} de ${Q.length}</p><div class="bar"><i style="width:${(n + 1) / Q.length * 100}%"></i></div><p class="q">${esc(q.t)}</p>` +
+    orden[n].map(k => `<button class="op" data-k="${k}">${esc(q.o[k])}</button>`).join(''), foco);
+  const B = V.querySelectorAll('.op');
+  B.forEach(b => b.onclick = () => {
+    B.forEach(x => x.disabled = true); b.classList.add('on'); resp[n] = +b.dataset.k; recordar(); if (!n) medir('e_inicio');
+    setTimeout(() => n + 1 < Q.length ? pregunta(n + 1, true) : (medir('e_seis'), celular()), 220);
+  });
+}
+function formulario(permiso, boton, enviar) {
+  setTimeout(() => {
+    const err = m => { $('e').textContent = m; $('e').classList.toggle('hidden', !m); };
+    $('w').oninput = () => err('');
+    $('f').onsubmit = async ev => {
+      ev.preventDefault(); const w = $('w').value.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
+      if (!/^3\d{9}$/.test(w)) { err('Escribe tu celular de 10 dígitos.'); $('w').focus(); return; }
+      if (!$('k').checked) return err('Marca la autorización para continuar.');
+      err(''); $('b').disabled = true;
+      let r = null; try { r = await enviar(w); } catch (e) {}
+      if (r && r.ok) return; if ($('b')) $('b').disabled = false;
+      err(r && r.error === 'espera' ? 'Hay muchas solicitudes con este número. Inténtalo más tarde.' : r && r.error === 'celular' ? 'Revisa tu número de celular.' : 'No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.');
+    };
+  }, 0);
+  return `<form id="f" novalidate><label class="c">Tu número de celular<input id="w" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="300 123 4567"></label>
+    <label class="chk"><input type="checkbox" id="k"><span>${permiso}</span></label><p class="err hidden" id="e" role="alert"></p><button class="btn" id="b">${boton}</button></form>`;
+}
+const POL = 'según su <a href="../privacidad.html" target="_blank" rel="noopener">política de privacidad</a>';
+function celular() {
+  ver(`<h1>Tu resultado está listo<span class="dot">.</span></h1><p>Te lo entregamos por WhatsApp, con el tema por el que te conviene empezar y tu Semana 1 gratis.</p>` +
+    formulario(`Autorizo a Elegible a tratar mi número para enviarme mi resultado y mi Semana 1 por WhatsApp, ${POL} (Ley 1581 de 2012).`, 'Ver mi resultado en WhatsApp', async w => {
+      const r = await rpc('embudo_guardar', { p_celular: w, p_respuestas: resp.slice(0, 6), p_acepta: true, p_src: src || null });
+      if (r.ok) { codigo = r.codigo; recordar(); medir('e_celular'); whatsapp(true); } return r;
+    }), true);
+}
+function whatsapp(abrir) {
+  const u = 'https://wa.me/' + BOT + '?text=' + encodeURIComponent('Hola, quiero ver mi resultado de Procuraduría. Código ' + codigo);
+  ver(`<h1>Ahora toca Enviar en WhatsApp<span class="dot">.</span></h1><p>El mensaje ya está escrito. Cuando lo envíes, Eli te responde con tu resultado.</p>
+    <a class="btn" id="wa" href="${u}">Abrir WhatsApp</a><p class="small muted" style="margin:16px 0 0">¿No se abrió? Escríbele al 300 138 7025 este código: <b>${esc(codigo)}</b></p>
+    <p style="margin:18px 0 0"><button type="button" id="otra" style="background:none;border:0;padding:8px 0;color:var(--pen);text-decoration:underline;cursor:pointer">Responder otra vez</button></p>`, true);
+  $('wa').onclick = () => medir('e_wa');
+  $('otra').onclick = () => { resp = []; codigo = null; orden = Q.map(mezcla); try { localStorage.removeItem(GUARDA); } catch (e) {} pregunta(0, true); };
+  if (abrir) { medir('e_wa'); if (!window.__prueba) location.href = u; }
+}
+function docentes() {
+  medir('e_docentes');
+  ver(`<h1>Concurso docente<span class="dot">.</span></h1><p>Estamos preparando esta línea. Deja tu celular y te avisamos cuando esté lista.</p>` +
+    formulario(`Autorizo a Elegible a guardar mi número y avisarme por WhatsApp sobre el concurso docente, ${POL}.`, 'Avísame cuando abra', async w => {
+      const r = await rpc('embudo_espera', { p_linea: 'docentes', p_celular: w, p_acepta: true, p_src: src || null });
+      if (r.ok) { ver(`<h1>Listo, quedaste en la lista<span class="dot">.</span></h1><p>Te escribimos por WhatsApp cuando la preparación esté disponible.</p><button class="btn" id="x">Ver las otras pruebas</button>`, true); $('x').onclick = () => tarjetas(true); } return r;
+    }), true);
+}
+
+medir('e_visita');
+const p = (qs.get('p') || '').toLowerCase();
+let g = null; try { g = JSON.parse(localStorage.getItem(GUARDA)); if (g && (!Array.isArray(g.resp) || Date.now() - g.f > 864e5)) g = null; } catch (e) {}
+if (/^(s(aber)?-?11|icfes)$/.test(p)) location.replace('/icfes/' + location.search);
+else if (/^docent/.test(p)) docentes();
+else if (g && g.resp.length) {   // vuelve dentro de las 24 horas: sigue donde iba
+  resp = g.resp; codigo = g.codigo;
+  codigo ? whatsapp(false) : resp.length < 6 ? pregunta(resp.length) : celular();
+} else if (/^(procuraduria|pgn)$/.test(p)) pregunta(0);
+else tarjetas();
+</script>
+</body>
+</html>
